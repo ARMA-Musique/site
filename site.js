@@ -52,10 +52,10 @@ function agenda() {
   for (const p of old) {
     const li = add(past, "li"), full = { day: "numeric", month: "long", year: "numeric" };
     if (p.image) {
-      const btn = add(li, "button"); btn.type = "button"; btn.setAttribute("aria-label", t.zoom + p.titre[l]);
+      const btn = add(li, "button", "", "frame"); btn.type = "button"; btn.setAttribute("aria-label", t.zoom + p.titre[l]);
       const i = add(btn, "img"); i.src = p.image; i.alt = ""; i.loading = "lazy";
       btn.onclick = () => { $("#poster img").src = p.image; $("#poster img").alt = p.titre[l]; $("#poster").showModal(); };
-    } else { const i = add(li, "img", "", "tile"); i.src = "img/logo-blanc.svg"; i.alt = ""; }
+    } else { const i = add(add(li, "div", "", "frame"), "img", "", "tile"); i.src = "img/logo-blanc.svg"; i.alt = ""; }
     add(li, "h3", p.titre[l]);
     add(li, "p", p.fin ? new Intl.DateTimeFormat(loc, full).formatRange(day(p.date), day(p.fin)) : fmt(p.date, full));
     if (p.lieu) add(li, "p", p.lieu);

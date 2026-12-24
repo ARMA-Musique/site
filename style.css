@@ -66,10 +66,13 @@ nav a:hover{text-decoration:underline}
 /* Événements passés */
 .more{margin-top:26px}.tbc{font-weight:700;margin-top:0!important}
 .past{background:var(--deep);color:#fff;overflow:clip}
-.past ul{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(18px,2.4vw,32px)}
+.past ul{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
 .past button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.past li img{display:block;width:100%;aspect-ratio:1/1.414;object-fit:contain;object-position:bottom}
-.past .tile{background:var(--red);padding:12%;object-position:center}
+/* Cadre filigrane : l'affiche occupe l'ouverture du dessin img/cadre-filigrane.svg */
+.frame{position:relative;aspect-ratio:1216/1589}
+.frame::after{content:"";position:absolute;inset:0;background:url(img/cadre-filigrane.svg) center/100% 100%}
+.frame img{position:absolute;left:12.993%;top:9.943%;width:74.013%;height:80.113%;object-fit:contain;background:#2a0f0b}
+.past .tile{background:var(--red);padding:9%}
 .past h3{font-size:25px;margin:16px 0 6px}.past h3~p{margin-top:2px}
 #poster{border:0;padding:0;background:none;color:#fff;max-width:94vw;max-height:96vh;overflow:auto;text-align:center}
 #poster img{display:block;max-width:94vw;max-height:84vh;margin:0 auto 12px}
