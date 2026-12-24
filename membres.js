@@ -36,7 +36,7 @@ const MEMBRES = [
     ["Dehors Marguerite", "Violon baroque", "Baroque violin"],
     ["Paloma Martin", "Violon baroque", "Baroque violin"],
     ["Julie Pascualena", "Violon baroque", "Baroque violin"],
-    ["Massoni", "Violon", "Violin"],
+    ["Laure Massoni", "Violon", "Violin"],
     ["Mathurin Bouny", "Violon, alto", "Violin, viola"],
     ["Oleksandra Khmara", "Violon", "Violin"]
   ] },
