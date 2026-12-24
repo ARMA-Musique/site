@@ -76,7 +76,7 @@ const PASSES = [
 ];
 
 // Photos de la jam. Avec une seule ligne, la photo reste fixe ; avec plusieurs, elles se succèdent toutes les cinq secondes.
-// Pour en ajouter une : la mettre dans img/ et ajouter une ligne, ou retirer les // devant une ligne ci-dessous.
+// Pour en ajouter une : la mettre dans img/ et ajouter une ligne ci-dessous.
 // "haut: true" garde le haut de la photo, quand une tête est près du bord.
 const PHOTOS_JAM = [
   { image: "img/jam-ensemble.jpg", fr: "Flûte, guitare baroque et clavecin pendant une Jam à l’ancienne", en: "Flute, Baroque guitar and harpsichord at a Jam à l’ancienne" },
