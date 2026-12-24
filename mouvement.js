@@ -3,7 +3,7 @@
 if (!matchMedia("(prefers-reduced-motion:reduce)").matches && "IntersectionObserver" in window) {
   // sélecteur, mouvement, décalage entre voisins (s)
   const PLAN = [
-    ["section h2, .jam h2, .board>h3", "write", 0],
+    ["section h2, .jam h2", "write", 0],
     [".concerts .when", "left", 0], [".concerts li>div:not(.when)", "rise", 0], [".concerts li>img", "open", 0],
     [".jam .big, #next", "rise", .12], [".pic", "curtain", 0],
     [".how .in>div, .three>div", "rise", .14],
