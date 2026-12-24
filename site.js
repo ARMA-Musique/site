@@ -3,8 +3,8 @@ const $ = s => document.querySelector(s), root = document.documentElement;
 
 /* ---------- Dates ---------- */
 const T = {
-  fr: { tbc: "heure à confirmer", none: "Les prochaines dates arrivent bientôt.", date: "Date à confirmer", dates: "Dates à confirmer", also: "Puis les ", zoom: "Agrandir l’affiche : ", next: "Prochaine jam" },
-  en: { tbc: "time to be confirmed", none: "New dates are coming soon.", date: "Date to be confirmed", dates: "Dates to be confirmed", also: "Then on ", zoom: "Enlarge the poster: ", next: "Next jam" }
+  fr: { tbc: "heure à confirmer", none: "Les prochaines dates arrivent bientôt.", soon: ["Bientôt", "La saison se prépare", "Les dates, les lieux et les programmes des prochains concerts seront annoncés ici très bientôt."], date: "Date à confirmer", dates: "Dates à confirmer", also: "Puis les ", zoom: "Agrandir l’affiche : ", next: "Prochaine jam" },
+  en: { tbc: "time to be confirmed", none: "New dates are coming soon.", soon: ["Soon", "The season is taking shape", "Updates coming soon: the dates, venues and programmes of our next concerts will be announced here."], date: "Date to be confirmed", dates: "Dates to be confirmed", also: "Then on ", zoom: "Enlarge the poster: ", next: "Next jam" }
 };
 const today = new Date(); today.setHours(0, 0, 0, 0);
 const day = d => new Date(d + "T00:00");
@@ -17,7 +17,11 @@ function agenda() {
   const clock = h => l === "en" ? h.replace(/(\d)h(\d)/g, "$1:$2").replace(/(\d)h/g, "$1:00").replace("minuit", "midnight") : h;
   const ol = $("#concerts-list"); ol.replaceChildren();
   const up = CONCERTS.filter(c => day(c.date) >= today).sort((a, b) => a.date < b.date ? -1 : 1);
-  if (!up.length) add(ol, "li", t.none);
+  if (!up.length) {
+    // Aucun concert à venir dans agenda.js : on affiche l'annonce
+    const li = add(ol, "li"), d = (add(add(li, "div", "", "when"), "span", t.soon[0], "soon"), add(li, "div"));
+    add(d, "h3", t.soon[1]); add(d, "p", t.soon[2]);
+  }
   for (const c of up) {
     const li = add(ol, "li"), w = add(li, "div", "", "when");
     stamp(w, c.date);

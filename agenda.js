@@ -14,44 +14,8 @@ const JAMS = [
   { date: "2027-06-24", aConfirmer: true }
 ];
 
-const CONCERTS = [
-  {
-    date: "2027-02-26", heure: "", lieu: "Église de la Pélisserie, Genève", image: "",
-    titre: { fr: "Concert d’ouverture", en: "Opening concert" },
-    artistes: { fr: "Le comité de l’ARMA", en: "The ARMA committee" },
-    texte: {
-      fr: "De l’Allemagne au Mexique, de la France aux États-Unis, du Maroc aux Pays-Bas : les musiques anciennes et traditionnelles des pays d’origine des membres du comité rencontrent des musiques suisses.",
-      en: "From Germany to Mexico, France to the United States, Morocco to the Netherlands: early and traditional music from the committee members' home countries meets music from Switzerland."
-    }
-  },
-  {
-    date: "2027-04-17", heure: "", lieu: "Chapelle Notre-Dame du Scex, Saint-Maurice (VS)", image: "img/lo-stile-sensibile.jpg",
-    titre: { fr: "Le Goût sans frontières", en: "Le Goût sans frontières" },
-    artistes: { fr: "Lo Stile Sensibile", en: "Lo Stile Sensibile" },
-    texte: {
-      fr: "Que peut raconter la musique lorsqu’aucun mot n’est prononcé ? Au XVIIIe siècle, les instruments dialoguent, s’opposent, se séduisent ou se provoquent, comme les acteurs d’un théâtre invisible.",
-      en: "What can music tell us when no word is spoken? In the 18th century, instruments converse, clash, charm and provoke one another like actors in an invisible theatre."
-    }
-  },
-  {
-    date: "2027-05-02", heure: "", lieu: "Temple de Genthod, Genthod (GE)", image: "img/strozzi.jpg",
-    titre: { fr: "Bizzarie Poetiche", en: "Bizzarie Poetiche" },
-    artistes: { fr: "Le Bellezze Lagrimose", en: "Le Bellezze Lagrimose" },
-    texte: {
-      fr: "Quelques-unes des plus belles pages du seicento italien, autour de la compositrice Barbara Strozzi : cantates à voix seule et basse continue, œuvres à deux dessus et pièces instrumentales.",
-      en: "Some of the finest pages of the Italian seicento, around the composer Barbara Strozzi: cantatas for solo voice and continuo, works for two trebles and instrumental pieces."
-    }
-  },
-  {
-    date: "2027-06-04", heure: "", lieu: "Château de Nyon, Nyon (VD)", image: "img/duo-niseis.jpg",
-    titre: { fr: "SKUGGA!", en: "SKUGGA!" },
-    artistes: { fr: "Duo Niseis", en: "Duo Niseis" },
-    texte: {
-      fr: "Un voyage musical en Suède, du sud au nord, par les cours royales, les bals folkloriques et les forêts épaisses. Avec harpe, chant, violoncelle, traverso et nyckelharpa.",
-      en: "A musical journey through Sweden, from south to north, by way of royal courts, folk dances and deep forests. With harp, voice, cello, traverso and nyckelharpa."
-    }
-  }
-];
+// Liste vide : le site affiche « Bientôt, la saison se prépare ».
+const CONCERTS = [];
 
 // Événements passés, avec leur affiche.
 const PASSES = [
