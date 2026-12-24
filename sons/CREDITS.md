@@ -18,3 +18,11 @@ Luth :
 - Silas Bischoff : https://doi.org/10.48436/e01ts-fsq41
 - Valeriia Korkka : https://doi.org/10.48436/dn58d-jwa95
 - Talitha-Cumi Witmer : https://doi.org/10.48436/mtf97-p8r03
+
+# Partitions
+
+Les morceaux de `morceaux.js` sont de courts extraits, retranscrits, parfois transposés ou abrégés pour convenir à chaque instrument. Toutes ces œuvres sont dans le domaine public. Éditions consultées :
+
+- [Mutopia](https://www.mutopiaproject.org/) : Bach, Bourrée BWV 996 (Rudy Matela, CC0) ; Bach, Variations Goldberg (JD Erickson, CC BY-SA 4.0) ; Haendel, Sonate HWV 369 (Björn Sothmann, CC BY-SA 4.0) ; Vivaldi, Le Printemps (éditeur anonyme, CC BY-SA 4.0) ; Gruber, Douce nuit (Daniel Widyanto, CC BY-SA 4.0) ; Adeste fideles (Matt Corks, CC0) ; The First Noel (Steve Dunlop, CC0).
+- [Collection de partitions pour violoncelle](https://github.com/cellist/lilypond-sheet-music) : Ortiz, Recercada segunda ; Frescobaldi, Bergamasca ; God Rest You Merry, Gentlemen (harmonie de John Stainer) ; Leontovytch, Chtchedryk.
+- Jingle Bells : mélodie du refrain, écrite de mémoire.

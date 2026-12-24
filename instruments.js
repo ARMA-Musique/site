@@ -49,13 +49,14 @@ function sampled(name, m, dur, poly, gain = 1) {
   v.gain.setValueAtTime(vol * gain, t); s.connect(v).connect(out);
   s.start(t);
   if (dur) { v.gain.setTargetAtTime(0, t + dur, .05); s.stop(t + dur + .4); if (!poly) { hush(t); mono = { v, all: [s] }; } }
-  return true;
+  return v;
 }
 function hush(t) { if (mono) { mono.v.gain.cancelScheduledValues(t); mono.v.gain.setTargetAtTime(0, t, .02); mono.all.forEach(x => { try { x.stop(t + .15); } catch {} }); } }
 // Corde pincée (algorithme de Karplus et Strong) : doigt pour le luth, plume pour le clavecin
 // quill : dossier de sons du clavecin ; sans lui, c'est le luth
-function plucked(m, quill) {
-  if (!ac || sampled(quill || "luth", m)) return;
+// dur : le clavecin étouffe la corde quand la touche remonte ; sans dur, elle résonne
+function plucked(m, quill, dur) {
+  const played = ac && sampled(quill || "luth", m, dur, true); if (!ac || played) return played;
   const key = m + (quill ? "q" : ""); let b = cache[key];
   if (!b) {
     const sr = ac.sampleRate, p = Math.round(sr / hz(m, 415)), n = sr * 2.4 | 0, soft = quill ? .1 : .55;
@@ -144,9 +145,17 @@ function stringSet({ open, y1, y2, nut, bridge, width, amp, decay, sound }) {
     });
     if (still.matches) s.on = false;
   };
+  // Notes d'un morceau, jouées ensemble : chacune sur sa corde, à la case la plus proche du sillet
+  const chord = notes => {
+    const free = new Set(open.keys());
+    for (const [m, dur] of notes.sort((a, b) => b[0] - a[0])) {
+      const i = [...free].filter(i => m >= open[i]).sort((a, b) => open[b] - open[a])[0]; if (i === undefined) continue;
+      free.delete(i); act([i, m - open[i]], dur);
+    }
+  };
   let prev = null;
   return {
-    act,
+    act, chord,
     move(p) { if (prev && ac && p.x > nut && p.x < bridge) S.forEach((s, i) => { const y = at(s, p.x); if ((prev.y - y) * (p.y - y) < 0) act([i]); }); prev = p; },
     leave() { prev = null; },
     click(p) {
@@ -183,9 +192,7 @@ function seal(x, y, size) {
 /* ---------- Les instruments ---------- */
 const INSTRUMENTS = {
   luth: {
-    fr: ["Écouter le luth", "Ou pincez les cordes vous-même."], en: ["Hear the lute", "Or pluck the strings yourself."], focus: 1240, beat: 235,
-    // Basse de lamento : sol mineur, fa, mi bémol, ré, sol mineur
-    tune: [[5,0],[3,2],[2,1],[1,0],[0,0],[1,0],[6,0],[4,0],[3,0],[2,0],[1,3],[2,0],[4,3],[3,2],[2,1],[1,1],[0,0],[1,1],[4,2],[2,0],[1,4],[0,2],[1,4],[2,0],[5,0],[4,2],[3,2],[2,1],[1,0],[0,0]].map(n => [n, 1]),
+    fr: ["Écouter le luth", "Ou pincez les cordes vous-même."], en: ["Hear the lute", "Or pluck the strings yourself."], focus: 1240,
     draw() {
       const body = "M640 246C800 214 950 30 1230 22 1450 18 1572 150 1572 290S1450 562 1230 558C950 550 800 366 640 334Z";
       el("path", { d: body, fill: "#3a1010", transform: "translate(6 12)" });
@@ -215,14 +222,13 @@ const INSTRUMENTS = {
       el("circle", { r: R + 13, fill: "none", stroke: "#702222", "stroke-width": 3 }, r);
       el("path", { d: "M1400 196h26q8 0 8 10v168q0 10-8 10h-26q-6-94 0-188ZM1404 196q0-26 20-34-6 16 4 34ZM1404 384q0 26 20 34-6-16 4-34Z", fill: DEEP });
       // Accord renaissance en sol
-      return stringSet({ open: [67, 62, 57, 53, 48, 43, 41], y1: i => 255 + i * 70 / 6, y2: i => 214 + i * 152 / 6, nut: 120, bridge: 1402, width: i => 1.3 + i * .32, amp: 15, decay: { hold: 0, rate: 3.2 }, sound: m => plucked(m) });
+      const ring = []; // une corde repincée fait taire sa note précédente
+      return stringSet({ open: [67, 62, 57, 53, 48, 43, 41], y1: i => 255 + i * 70 / 6, y2: i => 214 + i * 152 / 6, nut: 120, bridge: 1402, width: i => 1.3 + i * .32, amp: 15, decay: { hold: 0, rate: 3.2 }, sound(m, dur, i) { ring[i]?.gain.setTargetAtTime(0, ac.currentTime, .03); ring[i] = plucked(m); } });
     }
   },
 
   viole: {
-    fr: ["Écouter la viole de gambe", "Ou passez sur les cordes vous-même."], en: ["Hear the viola da gamba", "Or bow the strings yourself."], focus: 1200, shift: -30, beat: 430,
-    // La Folia
-    tune: [[[3,2],1],[[3,2],1.5],[[2,0],.5],[[3,1],1],[[3,1],2],[[3,2],1],[[3,2],1.5],[[2,0],.5],[[2,0],1],[[2,0],2],[[2,1],1],[[2,1],1.5],[[2,3],.5],[[2,0],1],[[2,0],2],[[3,2],1],[[2,0],.5],[[3,2],.5],[[3,1],1],[[3,2],3]],
+    fr: ["Écouter la viole de gambe", "Ou passez sur les cordes vous-même."], en: ["Hear the viola da gamba", "Or bow the strings yourself."], focus: 1200, shift: -30,
     draw() {
       const half = s => `C720 ${290 - s * 40} 740 ${290 - s * 168} 850 ${290 - s * 186} 915 ${290 - s * 196} 960 ${290 - s * 182} 985 ${290 - s * 150} 1010 ${290 - s * 104} 1110 ${290 - s * 104} 1138 ${290 - s * 166} 1165 ${290 - s * 236} 1290 ${290 - s * 262} 1390 ${290 - s * 244} 1490 ${290 - s * 226} 1536 ${290 - s * 150} 1536 290`;
       const top = `M640 268${half(1)}`, low = `M640 312${half(-1)}`;
@@ -264,9 +270,7 @@ const INSTRUMENTS = {
   },
 
   clavecin: {
-    fr: ["Écouter le clavecin", "Ou jouez vous-même : accouplez les claviers, essayez le jeu de luth."], en: ["Hear the harpsichord", "Or play it yourself: couple the manuals, try the lute stop."], focus: 800, beat: 165,
-    // J. S. Bach, début du Prélude en do majeur (1722)
-    tune: [[60,64,67,72,76],[60,62,69,74,77],[59,62,67,74,77],[60,64,67,72,76]].flatMap(c => [0,1,2,3,4,2,3,4,0,1,2,3,4,2,3,4].map(i => [c[i], 1])).concat([[48, 1], [60, 6]]),
+    fr: ["Écouter le clavecin", "Ou jouez vous-même : accouplez les claviers, essayez le jeu de luth."], en: ["Hear the harpsichord", "Or play it yourself: couple the manuals, try the lute stop."], focus: 800,
     draw() {
       const X = 176, W = 43, N = 29, R = X + W * N;
       el("path", { d: "M84 0H1520V580H84Z", fill: "#3a1010", transform: "translate(8 0)" });
@@ -323,20 +327,18 @@ const INSTRUMENTS = {
       drawer.addEventListener("click", e => { if (!e.target.closest("[data-hit]")) { e.stopPropagation(); pull(tiroir); } }); // on peut aussi tirer le clavier par ses joues
       const down = (id, dur) => { const k = keys[id]; if (!k) return; k.classList.add("down"); clearTimeout(k.t); k.t = setTimeout(() => k.classList.remove("down"), dur * 1000); };
       // Clavier du bas : premier 8 pieds, ou jeu de luth ; accouplé, il entraîne aussi celui du haut
-      const press = (id, dur = .3) => {
+      const press = (id, dur = .3, damp) => {
         const m = +id.slice(1), low = id[0] === "b"; down(id, dur);
-        if (low) plucked(m, luth.open ? "jeudeluth" : "clavecin");
-        if (!low || tiroir.open) { plucked(m, "clavecin2"); if (low) down("h" + m, dur); }
+        if (low) plucked(m, luth.open ? "jeudeluth" : "clavecin", damp && dur);
+        if (!low || tiroir.open) { plucked(m, "clavecin2", damp && dur); if (low) down("h" + m, dur); }
       };
-      const me = { act: (m, dur) => press("b" + m, dur), hit: id => { if (!keys[id].classList.contains("down")) press(id); }, names, sets: () => ["clavecin", "clavecin2", ...(luth.on ? ["jeudeluth"] : [])] };
+      const me = { act: (m, dur) => press("b" + m, dur, true), hit: id => { if (!keys[id].classList.contains("down")) press(id); }, names, sets: () => ["clavecin", "clavecin2", ...(luth.on ? ["jeudeluth"] : [])] };
       return me;
     }
   },
 
   flute: {
-    fr: ["Écouter la flûte à bec basse", "Ou bouchez les trous vous-même."], en: ["Hear the bass recorder", "Or cover the holes yourself."], focus: 960, beat: 270,
-    // Greensleeves
-    tune: [[62,1],[65,2],[67,1],[69,1.5],[70,.5],[69,1],[67,2],[64,1],[60,1.5],[62,.5],[64,1],[65,2],[62,1],[62,1.5],[61,.5],[62,1],[64,2],[61,1],[57,3]],
+    fr: ["Écouter la flûte à bec basse", "Ou bouchez les trous vous-même."], en: ["Hear the bass recorder", "Or cover the holes yourself."], focus: 960,
     draw() {
       const Y = 320, edge = [[150, 58], [168, 66], [300, 66], [318, 58], [560, 53], [590, 62], [612, 62], [630, 52], [1180, 46], [1232, 50], [1400, 52], [1420, 60], [1440, 50], [1500, 58], [1550, 80]];
       const line = (k, o = 0) => "M" + edge.map(([x, w]) => [x, Y - w * k + o]).join("L");
@@ -357,21 +359,13 @@ const INSTRUMENTS = {
       el("path", { d: `M1232 ${Y - 62}Q1310 ${Y - 80} 1388 ${Y - 62}V${Y + 62}Q1310 ${Y + 80} 1232 ${Y + 62}Z`, fill: "#e6b066", stroke: DEEP, "stroke-width": 6, "data-hit": 6 });
       for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) if (Math.abs(r) + Math.abs(c) < 4) el("circle", { cx: 1310 + c * 25, cy: Y + r * 22, r: r || c ? 5 : 8, fill: DARK, "data-hit": 6 });
       holes.push(key);
-      const COV = { 57: 5, 60: 3, 61: 4, 62: 2, 64: 1, 65: 1, 67: 0, 69: 5, 70: 4 };
+      const COV = { 53: 7, 54: 7, 55: 6, 56: 6, 57: 5, 58: 4, 59: 4, 60: 3, 61: 4, 62: 2, 63: 3, 64: 1, 65: 1, 66: 2, 67: 0, 68: 1, 69: 5, 70: 4, 71: 4, 72: 3, 73: 3, 74: 2 };
       return holeSet({ holes, shut: "#f7d88f", open: DARK, cover: m => COV[m] ?? 2, note: [64, 62, 60, 58, 57, 55, 53], kind: "recorder" });
     }
   },
 
   orgue: {
-    fr: ["Écouter l’orgue Renaissance", "Ou jouez vous-même, et tirez les jeux pour changer le son."], en: ["Hear the Renaissance organ", "Or play it yourself, and pull the stops to change the sound."], focus: 800, beat: 400,
-    // « Es ist ein Ros entsprungen » (Cologne, 1599), harmonisation simple écrite pour le site
-    tune: (() => {
-      const F = [53, 65, 69, 72], half = [[F, 1], [[58, 65, 70, 74], 1], [F, 1], [[48, 64, 67, 72], 2], [[50, 62, 65, 69], 2]];
-      const close = [[[55, 62, 67, 70], 2], [[53, 60, 65, 69], 1], [[48, 60, 64, 67], 2], [[50, 57, 65], 2], [[48, 60, 64], 1], [[41, 57, 60, 65], 3]];
-      return [[F, 2], [F, 1], ...half, ...close,
-        [[53, 60, 65, 69], 1], [[48, 60, 64, 67], 1], [[48, 55, 60, 64], 1], [[50, 53, 57, 65], 1], [[43, 55, 59, 62], 1], [[48, 52, 55, 60], 2],
-        [F, 1], [F, 1], ...half, ...close];
-    })(),
+    fr: ["Écouter l’orgue Renaissance", "Ou jouez vous-même, et tirez les jeux pour changer le son."], en: ["Hear the Renaissance organ", "Or play it yourself, and pull the stops to change the sound."], focus: 800,
     draw() {
       const TIN = "#d9d3c6", GOLD = BRASS, OAK = "#7a4120", defs = el("defs", {});
       const metal = (id, stops) => { const q = el("linearGradient", { id }, defs); stops.forEach(([o, c]) => el("stop", { offset: o, "stop-color": c }, q)); return `url(#${id})`; };
@@ -473,15 +467,13 @@ const INSTRUMENTS = {
         for (const o of STOPS) if (o.on && o.open) { sung(o.kind, m + o.up, dur); lit.push(fold(m + o.up, o.rank)); }
         for (const k of [keys[m], ...lit]) { k.classList.add(k === keys[m] ? "down" : "speak"); clearTimeout(k.t); k.t = setTimeout(() => k.classList.remove("down", "speak"), dur * 1000 - 40); }
       };
-      const me = { act: (c, dur) => c.forEach(m => press(m, dur)), hit: m => { if (!keys[m].classList.contains("down")) press(+m); }, names, sets: () => STOPS.filter(o => o.on).map(o => NAME[o.kind]) };
+      const me = { act: press, hit: m => { if (!keys[m].classList.contains("down")) press(+m); }, names, sets: () => STOPS.filter(o => o.on).map(o => NAME[o.kind]) };
       return me;
     }
   },
 
   vielle: {
-    fr: ["Écouter la vielle à roue", "Ou pressez les touches vous-même : le bourdon suit."], en: ["Hear the hurdy-gurdy", "Or press the keys yourself, and the drone follows."], focus: 645, shift: -24, beat: 270,
-    // « In dulci jubilo » (XIVe siècle), sur un bourdon de do
-    tune: [[60,1],[60,2],[60,1],[64,2],[65,1],[67,2],[69,1],[67,2],[60,1],[60,2],[60,1],[64,2],[65,1],[67,2],[69,1],[67,3],[67,2],[69,1],[67,2],[65,1],[64,3],[60,2],[60,1],[62,2],[62,1],[64,2],[62,1],[60,4]],
+    fr: ["Écouter la vielle à roue", "Ou pressez les touches vous-même : le bourdon suit."], en: ["Hear the hurdy-gurdy", "Or press the keys yourself, and the drone follows."], focus: 645, shift: -24,
     draw() {
       const half = s => { const y = v => 290 - s * v; return `C400 ${y(150)} 470 ${y(196)} 600 ${y(196)} 700 ${y(196)} 750 ${y(166)} 820 ${y(166)} 900 ${y(166)} 960 ${y(226)} 1090 ${y(226)} 1235 ${y(226)} 1335 ${y(130)} 1335 290`; };
       const shape = `M400 290${half(1)}C1335 420 1235 516 1090 516 960 516 900 456 820 456 750 456 700 486 600 486 470 486 400 440 400 290Z`;
@@ -564,8 +556,29 @@ function draw(last) {
 }
 function label() {
   const t = INSTRUMENTS[current][document.documentElement.lang === "en" ? "en" : "fr"];
-  playBtn.textContent = t[0]; hint.textContent = t[1]; live?.names?.();
+  playBtn.textContent = t[0]; hint.textContent = piece ? piece[document.documentElement.lang === "en" ? "en" : "fr"] : t[1]; live?.names?.();
 }
+// Morceaux (morceaux.js) : deux extraits du répertoire puis le morceau du mois, à tour de rôle, même d'une visite à l'autre
+let piece = null;
+const STEP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+function read(voice) {
+  let t = 0, d = 1; const l = [];
+  for (const w of voice.trim().split(/\s+/)) {
+    const [n, len] = w.split(":"); if (len) d = +len;
+    const m = /^([A-G])([#b]?)(\d)$/.exec(n); if (m) l.push([t, STEP[m[1]] + (m[2] === "#" ? 1 : m[2] ? -1 : 0) + 12 * (+m[3] + 1), d]);
+    t += d;
+  }
+  return l;
+}
+function nextPiece() {
+  const month = new Date().toLocaleDateString("sv", { timeZone: "Europe/Zurich" }).slice(0, 7), ofMonth = MORCEAU_DU_MOIS[month]?.[current];
+  const list = ofMonth ? [...MORCEAUX[current], ofMonth] : MORCEAUX[current];
+  let at = {}; try { at = JSON.parse(localStorage.getItem("arma-morceaux")) || {}; } catch {}
+  const i = (seen[current] ?? at[current] ?? 0) % list.length; seen[current] = at[current] = i + 1;
+  try { localStorage.setItem("arma-morceaux", JSON.stringify(at)); } catch {}
+  return list[i];
+}
+const seen = {};
 // Écran étroit : on cadre sur la partie qui se joue. Écran large : on montre tout.
 function fit() {
   const { clientWidth: w, clientHeight: h } = svg; if (!w || !h) return;
@@ -575,7 +588,7 @@ function fit() {
 // Dossiers de sons dont l'instrument affiché a besoin
 const sets = () => live.sets?.() || [current], prepared = () => Promise.all(sets().map(ready));
 function show(name) {
-  timers.forEach(clearTimeout); timers = []; anims.clear();
+  timers.forEach(clearTimeout); timers = []; anims.clear(); piece = null;
   current = name; svg.replaceChildren(); svg.dataset.instrument = name;
   live = INSTRUMENTS[name].draw(); label(); svg.setAttribute("aria-hidden", !live.names); // seuls les registres de l'orgue et du clavecin se commandent au clavier de l'ordinateur
   fit();
@@ -594,9 +607,14 @@ svg.addEventListener("click", async e => { wake(); stop(); const h = hit(e), p =
 const stop = () => { timers.forEach(clearTimeout); timers = []; };
 playBtn.onclick = async () => {
   wake(); stop(); const me = live; await prepared(); if (me !== live) return; stop();
-  const { tune, beat } = INSTRUMENTS[current]; let t = 60;
-  for (const [n, b] of tune) { timers.push(setTimeout(() => live.act(n, b * beat / 1000 * .96), t)); t += b * beat; }
-  timers.push(setTimeout(stop, t));
+  const p = piece = nextPiece(), at = new Map(); let end = 0; label();
+  // Les notes qui tombent ensemble partent ensemble ; un unisson n'est joué qu'une fois, avec la plus longue durée
+  for (const [t, m, d] of p.voix.flatMap(read)) { if (!at.has(t)) at.set(t, new Map()); const c = at.get(t); c.set(m, Math.max(c.get(m) || 0, d)); end = Math.max(end, t + d); }
+  for (const [t, c] of at) timers.push(setTimeout(() => {
+    const notes = [...c].map(([m, d]) => [m, d * p.temps / 1000 * .96]);
+    if (live.chord) live.chord(notes); else notes.forEach(([m, d]) => live.act(m, d));
+  }, 60 + t * p.temps));
+  timers.push(setTimeout(stop, 60 + end * p.temps));
 };
 otherBtn.onclick = () => show(draw(current));
 }
