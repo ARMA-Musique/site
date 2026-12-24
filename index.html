@@ -14,7 +14,13 @@
   <header class="in">
     <a href="#accueil"><img src="img/arma-blanc.png" width="480" height="100" alt="ARMA"></a>
     <nav aria-label="Navigation">
-      <a href="#concerts">Concerts</a>
+      <div class="menu">
+        <button type="button" aria-expanded="false" aria-controls="menu-concerts">Concerts</button>
+        <div id="menu-concerts" hidden>
+          <a href="#concerts"><span lang="fr">À venir</span><span lang="en">Upcoming</span></a>
+          <a href="#passes"><span lang="fr">Événements passés</span><span lang="en">Past events</span></a>
+        </div>
+      </div>
       <a href="#jam">Jam</a>
       <div class="menu">
         <button type="button" aria-expanded="false" aria-controls="menu-association"><span lang="fr">L’association</span><span lang="en">About us</span></button>
@@ -81,12 +87,6 @@
   </div>
 </section>
 
-<section class="past" id="passes">
-  <div class="in">
-    <h2><span lang="fr">Événements passés</span><span lang="en">Past events</span></h2>
-    <ul id="past-list"></ul>
-  </div>
-</section>
 <dialog id="poster"><img src="data:," alt=""><button class="btn" type="button"><span lang="fr">Fermer</span><span lang="en">Close</span></button></dialog>
 
 <section class="asso" id="association">
@@ -105,6 +105,14 @@
         <p lang="fr">Avant les concerts, les musicien·ne·s proposent une conférence ou un atelier sur le programme, son histoire et leurs recherches.</p>
         <p lang="en">Before concerts, the musicians give a talk or workshop on the programme, its history and their research.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- Page à part, ouverte par le menu « Concerts » (pages.js) -->
+<section class="past page" id="passes">
+  <div class="in">
+    <h2 tabindex="-1"><span lang="fr">Événements passés</span><span lang="en">Past events</span></h2>
+    <ul id="past-list"></ul>
   </div>
 </section>
 
