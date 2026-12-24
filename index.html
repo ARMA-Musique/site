@@ -10,13 +10,19 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="top">
+<div class="top" id="accueil">
   <header class="in">
-    <img src="img/arma-blanc.png" width="480" height="100" alt="ARMA">
+    <a href="#accueil"><img src="img/arma-blanc.png" width="480" height="100" alt="ARMA"></a>
     <nav aria-label="Navigation">
       <a href="#concerts">Concerts</a>
       <a href="#jam">Jam</a>
-      <a href="#association"><span lang="fr">L’association</span><span lang="en">About us</span></a>
+      <div class="menu">
+        <button type="button" aria-expanded="false" aria-controls="menu-association"><span lang="fr">L’association</span><span lang="en">About us</span></button>
+        <div id="menu-association" hidden>
+          <a href="#association"><span lang="fr">Présentation</span><span lang="en">Overview</span></a>
+          <a href="#comite"><span lang="fr">Le comité</span><span lang="en">The committee</span></a>
+        </div>
+      </div>
       <a href="#adhesion"><span lang="fr">Adhérer</span><span lang="en">Join</span></a>
       <a href="#don"><span lang="fr">Faire un don</span><span lang="en">Donate</span></a>
       <a href="#contact">Contact</a>
@@ -99,31 +105,35 @@
         <p lang="fr">Avant les concerts, les musicien·ne·s proposent une conférence ou un atelier sur le programme, son histoire et leurs recherches.</p>
         <p lang="en">Before concerts, the musicians give a talk or workshop on the programme, its history and their research.</p></div>
     </div>
-    <div class="board">
-      <h3><span lang="fr">Le comité</span><span lang="en">The committee</span></h3>
-      <ul>
-        <li><img src="img/gabriel.jpg" width="480" height="480" alt="Gabriel Cordero"><div>
-          <h4>Gabriel Cordero</h4><b><span lang="fr">Président</span><span lang="en">President</span></b>
-          <p lang="fr">Cornettiste natif de Brooklyn (New York), il se consacre aux répertoires de la Renaissance et des débuts de l’époque baroque.</p><p lang="en">A cornett player born in Brooklyn, New York, he focuses on the repertoire of the Renaissance and early Baroque.</p>
-          <details><summary><span lang="fr">Lire la biographie</span><span lang="en">Read the biography</span></summary><p lang="fr">Formé à la trompette classique et à la pédagogie musicale à l’Université Hofstra, il rejoint en 2022 la classe de Lambert Colson à la Haute école de musique de Genève (HEM). Son Bachelor obtenu, il approfondit aujourd’hui le cornet à bouquin en Master Concert. Cofondateur de l’ARMA, il souhaite décloisonner la musique ancienne et la partager avec un public élargi.</p><p lang="en">He trained in classical trumpet and music education at Hofstra University, then joined Lambert Colson’s class at the Haute école de musique de Genève (HEM) in 2022. After his Bachelor’s degree he is now deepening his work on the cornett in the concert Master’s programme. A co-founder of ARMA, he wants to open early music up and share it with a wider audience.</p></details></div></li>
-        <li><img src="img/tim.jpg" width="480" height="480" alt="Tim Meulenbeld"><div>
-          <h4>Tim Meulenbeld</h4><b><span lang="fr">Directeur artistique</span><span lang="en">Artistic director</span></b>
-          <p lang="fr">Cornettiste néerlandais spécialisé en musique ancienne, il joue aussi du traverso et de la flûte à bec.</p><p lang="en">A Dutch cornett player specialising in early music, he also plays traverso and recorder.</p>
-          <details><summary><span lang="fr">Lire la biographie</span><span lang="en">Read the biography</span></summary><p lang="fr">Formé d’abord à la trompette au Conservatoire royal de La Haye, il se tourne vers l’interprétation historique à la HEM de Genève, auprès de Lambert Colson. Il obtient son master en 2025 et remporte le Prix des Nuits Baroques d’Onex 2025. Il participe au projet de recherche « Une autre pratique du cornet à bouquin » à la HEM et s’est produit avec l’Ensemble Correspondances, InAlto et Gli Angeli Genève. Il est membre de Capella Lemanica et cofondateur du Trio Turbulences, plusieurs fois primé depuis sa création en 2024.</p><p lang="en">He first trained on the trumpet at the Royal Conservatoire in The Hague, then turned to historical performance at the HEM in Geneva with Lambert Colson. He completed his Master’s in 2025 and won the 2025 Prix des Nuits Baroques d’Onex. He takes part in the HEM research project « Une autre pratique du cornet à bouquin » and has performed with Ensemble Correspondances, InAlto and Gli Angeli Genève. He is a member of Capella Lemanica and co-founder of Trio Turbulences, which has won several prizes since it was formed in 2024.</p></details></div></li>
-        <li><img src="img/jouhaina.jpg" width="480" height="480" alt="Jouhaina Hauguel Lamtarrah"><div>
-          <h4>Jouhaina Hauguel Lamtarrah</h4><b><span lang="fr">Secrétaire</span><span lang="en">Secretary</span></b>
-          <p lang="fr">Flûtiste à bec franco-marocaine, elle associe pratique historique, recherche musicologique et médiation culturelle.</p><p lang="en">A French-Moroccan recorder player, she combines historical performance, musicological research and cultural outreach.</p>
-          <details><summary><span lang="fr">Lire la biographie</span><span lang="en">Read the biography</span></summary><p lang="fr">Diplômée d’un Bachelor de la HEM de Genève en 2026, elle poursuit son Master auprès de Daniele Bragetti et étudie le hautbois baroque avec Patrick Beaugiraud, après Christophe Mazeaud et Gilles Vanssons. Elle a joué sous la direction de Leonardo García Alarcón, Christina Pluhar, Serge Saïta, Stefan Légée et Andreas Helm. Diplômée à Grenoble, elle a approfondi ses travaux musicologiques à l’Université Lyon 2. Elle s’engage aussi auprès des Amis de l’orgue de la cathédrale de Chambéry, du Festival Bel-Air et de l’Institut genevois de musique ancienne.</p><p lang="en">She completed her Bachelor’s at the HEM in Geneva in 2026 and is continuing with a Master’s under Daniele Bragetti. She also studies Baroque oboe with Patrick Beaugiraud, after Christophe Mazeaud and Gilles Vanssons. She has played under Leonardo García Alarcón, Christina Pluhar, Serge Saïta, Stefan Légée and Andreas Helm. A graduate in Grenoble, she pursued her musicological work at Université Lyon 2. She is also active in the Amis de l’orgue de la cathédrale de Chambéry, the Festival Bel-Air and the Institut genevois de musique ancienne.</p></details></div></li>
-        <li><img src="img/diego.jpg" width="480" height="480" alt="Diego Galicia Suárez"><div>
-          <h4>Diego Galicia Suárez</h4><b><span lang="fr">Trésorier</span><span lang="en">Treasurer</span></b>
-          <p lang="fr">Contre-ténor d’origine mexicaine, il chante le répertoire baroque comme la création contemporaine.</p><p lang="en">A countertenor from Mexico, he sings both Baroque repertoire and contemporary works.</p>
-          <details><summary><span lang="fr">Lire la biographie</span><span lang="en">Read the biography</span></summary><p lang="fr">Diplômé de la HEM de Genève, il a été soliste dans la Passion selon saint Jean de J. S. Bach sous la direction de Ton Koopman, ainsi que dans la Passion selon saint Matthieu et l’Oratorio de Noël avec La Fontana Cantabile. Il a chanté le Dixit Dominus de Haendel et le Gloria de Vivaldi avec Gioia Cantare, et le Messie à la Salle de musique de La Chaux-de-Fonds. Il collabore régulièrement avec l’ensemble baroque Les Impertinences.</p><p lang="en">A graduate of the HEM in Geneva, he has been a soloist in Bach’s St John Passion under Ton Koopman, and in the St Matthew Passion and Christmas Oratorio with La Fontana Cantabile. He has sung Handel’s Dixit Dominus and Vivaldi’s Gloria with Gioia Cantare, and Messiah at the Salle de musique in La Chaux-de-Fonds. He works regularly with the Baroque ensemble Les Impertinences.</p></details></div></li>
-        <li><img src="img/clara.jpg" width="480" height="480" alt="Clara Madeleine Dierk"><div>
-          <h4>Clara Madeleine Dierk</h4><b><span lang="fr">Membre du comité</span><span lang="en">Committee member</span></b>
-          <p lang="fr">Violoniste franco-allemande née à Francfort-sur-le-Main, elle relie répertoires, styles et époques, du baroque au contemporain.</p><p lang="en">A French-German violinist born in Frankfurt am Main, she connects repertoires, styles and periods from Baroque to contemporary.</p>
-          <details><summary><span lang="fr">Lire la biographie</span><span lang="en">Read the biography</span></summary><p lang="fr">Formée auprès de Virginie Robilliard, elle obtient en 2025 un Master en violon moderne à la Haute école de musique de Lausanne. Elle poursuit depuis un Master en violon historique à la HEM de Genève, dans la classe de Sophie Gent. Membre de la Gstaad Baroque Academy 2025 sous la direction de Maurice Steger, elle a participé en 2026 à la recréation et au premier enregistrement mondial de l’oratorio « Mosè in Egitto » de Giovanni Bassani avec l’ensemble Amici Miei. Elle a joué en duo avec le claveciniste Récarède Fernandez au Musée Voltaire de Genève, et le violon solo du 4e Concerto brandebourgeois de J. S. Bach avec Costniz Barock à Constance. Elle a aussi été sélectionnée pour l’académie du Hanse Ensemble à Lübeck. Elle participe à des projets interdisciplinaires, comme « Silk Road » de Daniel Schnyder avec le quatuor Archos à l’ouverture du Festival de Lucerne 2025, et à plusieurs créations contemporaines.</p><p lang="en">She studied with Virginie Robilliard and completed a Master’s in modern violin at the Haute école de musique de Lausanne in 2025. She is now taking a Master’s in historical violin at the HEM in Geneva, in Sophie Gent’s class. A member of the Gstaad Baroque Academy 2025 under Maurice Steger, she took part in 2026 in the revival and world premiere recording of Giovanni Bassani’s oratorio « Mosè in Egitto » with the ensemble Amici Miei. She has played in a duo with harpsichordist Récarède Fernandez at the Musée Voltaire in Geneva, and as solo violin in Bach’s Brandenburg Concerto No. 4 with Costniz Barock in Constance. She was also selected for the Hanse Ensemble academy in Lübeck. She performs in interdisciplinary projects, such as Daniel Schnyder’s « Silk Road » with the Archos quartet at the opening of the Lucerne Festival 2025, and in several new works.</p></details></div></li>
-      </ul>
-    </div>
+  </div>
+</section>
+
+<!-- Page à part, ouverte par le menu « L'association » (pages.js) -->
+<section class="page" id="comite">
+  <div class="in board">
+    <h2 tabindex="-1"><span lang="fr">Le comité</span><span lang="en">The committee</span></h2>
+    <ul>
+      <li><img src="img/gabriel.jpg" width="480" height="480" alt="Gabriel Cordero"><div>
+        <h3>Gabriel Cordero</h3><b><span lang="fr">Président</span><span lang="en">President</span></b>
+        <p lang="fr">Cornettiste natif de Brooklyn (New York), il se consacre aux répertoires de la Renaissance et des débuts de l’époque baroque.</p><p lang="en">A cornett player born in Brooklyn, New York, he focuses on the repertoire of the Renaissance and early Baroque.</p>
+        <details><summary><span lang="fr">Lire la biographie</span><span lang="en">Read the biography</span></summary><p lang="fr">Formé à la trompette classique et à la pédagogie musicale à l’Université Hofstra, il rejoint en 2022 la classe de Lambert Colson à la Haute école de musique de Genève (HEM). Son Bachelor obtenu, il approfondit aujourd’hui le cornet à bouquin en Master Concert. Cofondateur de l’ARMA, il souhaite décloisonner la musique ancienne et la partager avec un public élargi.</p><p lang="en">He trained in classical trumpet and music education at Hofstra University, then joined Lambert Colson’s class at the Haute école de musique de Genève (HEM) in 2022. After his Bachelor’s degree he is now deepening his work on the cornett in the concert Master’s programme. A co-founder of ARMA, he wants to open early music up and share it with a wider audience.</p></details></div></li>
+      <li><img src="img/tim.jpg" width="480" height="480" alt="Tim Meulenbeld"><div>
+        <h3>Tim Meulenbeld</h3><b><span lang="fr">Directeur artistique</span><span lang="en">Artistic director</span></b>
+        <p lang="fr">Cornettiste néerlandais spécialisé en musique ancienne, il joue aussi du traverso et de la flûte à bec.</p><p lang="en">A Dutch cornett player specialising in early music, he also plays traverso and recorder.</p>
+        <details><summary><span lang="fr">Lire la biographie</span><span lang="en">Read the biography</span></summary><p lang="fr">Formé d’abord à la trompette au Conservatoire royal de La Haye, il se tourne vers l’interprétation historique à la HEM de Genève, auprès de Lambert Colson. Il obtient son master en 2025 et remporte le Prix des Nuits Baroques d’Onex 2025. Il participe au projet de recherche « Une autre pratique du cornet à bouquin » à la HEM et s’est produit avec l’Ensemble Correspondances, InAlto et Gli Angeli Genève. Il est membre de Capella Lemanica et cofondateur du Trio Turbulences, plusieurs fois primé depuis sa création en 2024.</p><p lang="en">He first trained on the trumpet at the Royal Conservatoire in The Hague, then turned to historical performance at the HEM in Geneva with Lambert Colson. He completed his Master’s in 2025 and won the 2025 Prix des Nuits Baroques d’Onex. He takes part in the HEM research project « Une autre pratique du cornet à bouquin » and has performed with Ensemble Correspondances, InAlto and Gli Angeli Genève. He is a member of Capella Lemanica and co-founder of Trio Turbulences, which has won several prizes since it was formed in 2024.</p></details></div></li>
+      <li><img src="img/jouhaina.jpg" width="480" height="480" alt="Jouhaina Hauguel Lamtarrah"><div>
+        <h3>Jouhaina Hauguel Lamtarrah</h3><b><span lang="fr">Secrétaire</span><span lang="en">Secretary</span></b>
+        <p lang="fr">Flûtiste à bec franco-marocaine, elle associe pratique historique, recherche musicologique et médiation culturelle.</p><p lang="en">A French-Moroccan recorder player, she combines historical performance, musicological research and cultural outreach.</p>
+        <details><summary><span lang="fr">Lire la biographie</span><span lang="en">Read the biography</span></summary><p lang="fr">Diplômée d’un Bachelor de la HEM de Genève en 2026, elle poursuit son Master auprès de Daniele Bragetti et étudie le hautbois baroque avec Patrick Beaugiraud, après Christophe Mazeaud et Gilles Vanssons. Elle a joué sous la direction de Leonardo García Alarcón, Christina Pluhar, Serge Saïta, Stefan Légée et Andreas Helm. Diplômée à Grenoble, elle a approfondi ses travaux musicologiques à l’Université Lyon 2. Elle s’engage aussi auprès des Amis de l’orgue de la cathédrale de Chambéry, du Festival Bel-Air et de l’Institut genevois de musique ancienne.</p><p lang="en">She completed her Bachelor’s at the HEM in Geneva in 2026 and is continuing with a Master’s under Daniele Bragetti. She also studies Baroque oboe with Patrick Beaugiraud, after Christophe Mazeaud and Gilles Vanssons. She has played under Leonardo García Alarcón, Christina Pluhar, Serge Saïta, Stefan Légée and Andreas Helm. A graduate in Grenoble, she pursued her musicological work at Université Lyon 2. She is also active in the Amis de l’orgue de la cathédrale de Chambéry, the Festival Bel-Air and the Institut genevois de musique ancienne.</p></details></div></li>
+      <li><img src="img/diego.jpg" width="480" height="480" alt="Diego Galicia Suárez"><div>
+        <h3>Diego Galicia Suárez</h3><b><span lang="fr">Trésorier</span><span lang="en">Treasurer</span></b>
+        <p lang="fr">Contre-ténor d’origine mexicaine, il chante le répertoire baroque comme la création contemporaine.</p><p lang="en">A countertenor from Mexico, he sings both Baroque repertoire and contemporary works.</p>
+        <details><summary><span lang="fr">Lire la biographie</span><span lang="en">Read the biography</span></summary><p lang="fr">Diplômé de la HEM de Genève, il a été soliste dans la Passion selon saint Jean de J. S. Bach sous la direction de Ton Koopman, ainsi que dans la Passion selon saint Matthieu et l’Oratorio de Noël avec La Fontana Cantabile. Il a chanté le Dixit Dominus de Haendel et le Gloria de Vivaldi avec Gioia Cantare, et le Messie à la Salle de musique de La Chaux-de-Fonds. Il collabore régulièrement avec l’ensemble baroque Les Impertinences.</p><p lang="en">A graduate of the HEM in Geneva, he has been a soloist in Bach’s St John Passion under Ton Koopman, and in the St Matthew Passion and Christmas Oratorio with La Fontana Cantabile. He has sung Handel’s Dixit Dominus and Vivaldi’s Gloria with Gioia Cantare, and Messiah at the Salle de musique in La Chaux-de-Fonds. He works regularly with the Baroque ensemble Les Impertinences.</p></details></div></li>
+      <li><img src="img/clara.jpg" width="480" height="480" alt="Clara Madeleine Dierk"><div>
+        <h3>Clara Madeleine Dierk</h3><b><span lang="fr">Membre du comité</span><span lang="en">Committee member</span></b>
+        <p lang="fr">Violoniste franco-allemande née à Francfort-sur-le-Main, elle relie répertoires, styles et époques, du baroque au contemporain.</p><p lang="en">A French-German violinist born in Frankfurt am Main, she connects repertoires, styles and periods from Baroque to contemporary.</p>
+        <details><summary><span lang="fr">Lire la biographie</span><span lang="en">Read the biography</span></summary><p lang="fr">Formée auprès de Virginie Robilliard, elle obtient en 2025 un Master en violon moderne à la Haute école de musique de Lausanne. Elle poursuit depuis un Master en violon historique à la HEM de Genève, dans la classe de Sophie Gent. Membre de la Gstaad Baroque Academy 2025 sous la direction de Maurice Steger, elle a participé en 2026 à la recréation et au premier enregistrement mondial de l’oratorio « Mosè in Egitto » de Giovanni Bassani avec l’ensemble Amici Miei. Elle a joué en duo avec le claveciniste Récarède Fernandez au Musée Voltaire de Genève, et le violon solo du 4e Concerto brandebourgeois de J. S. Bach avec Costniz Barock à Constance. Elle a aussi été sélectionnée pour l’académie du Hanse Ensemble à Lübeck. Elle participe à des projets interdisciplinaires, comme « Silk Road » de Daniel Schnyder avec le quatuor Archos à l’ouverture du Festival de Lucerne 2025, et à plusieurs créations contemporaines.</p><p lang="en">She studied with Virginie Robilliard and completed a Master’s in modern violin at the Haute école de musique de Lausanne in 2025. She is now taking a Master’s in historical violin at the HEM in Geneva, in Sophie Gent’s class. A member of the Gstaad Baroque Academy 2025 under Maurice Steger, she took part in 2026 in the revival and world premiere recording of Giovanni Bassani’s oratorio « Mosè in Egitto » with the ensemble Amici Miei. She has played in a duo with harpsichordist Récarède Fernandez at the Musée Voltaire in Geneva, and as solo violin in Bach’s Brandenburg Concerto No. 4 with Costniz Barock in Constance. She was also selected for the Hanse Ensemble academy in Lübeck. She performs in interdisciplinary projects, such as Daniel Schnyder’s « Silk Road » with the Archos quartet at the opening of the Lucerne Festival 2025, and in several new works.</p></details></div></li>
+    </ul>
   </div>
 </section>
 
@@ -146,10 +156,11 @@
   </div>
 </section>
 
-<section class="gift" id="don">
+<!-- Page à part, ouverte par « Faire un don » (pages.js) -->
+<section class="gift page" id="don">
   <div class="in">
     <div>
-      <h2><span lang="fr">Faire un don</span><span lang="en">Donate</span></h2>
+      <h2 tabindex="-1"><span lang="fr">Faire un don</span><span lang="en">Donate</span></h2>
       <p lang="fr">Scannez l’un des deux codes et choisissez le montant.</p>
       <p lang="en">Scan either code and choose the amount.</p>
       <p lang="fr">Sans compte bancaire suisse, vous pouvez payer le QR-code suisse avec Wise, ou nous écrire à info@arma-musique.ch.</p>
@@ -192,5 +203,6 @@
 <script src="mouvement.js"></script>
 <script src="instruments.js"></script>
 <script src="cordes.js"></script>
+<script src="pages.js"></script>
 </body>
 </html>
