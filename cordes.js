@@ -33,6 +33,8 @@
     p.setAttribute("d", "M0 12Q50 12 100 12"); c.append(p); b.append(c); top ? row.prepend(b) : row.append(b);
     const s = { b, p, piece, run: 0, busy: false };
     b.onclick = () => pluck(s);
+    // Corde tendue par le défilement : elle vibre, et sonne si le visiteur a déjà fait jouer un instrument (jamais par-dessus un morceau)
+    b.addEventListener("tendue", () => LUTH.on() && !document.querySelector("#play.on") ? pluck(s) : shake(s));
     strings.push(s);
   }
   function shake(s) {

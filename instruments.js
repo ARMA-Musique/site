@@ -114,6 +114,7 @@ function drone(dur) {
 
 // Le luth, pour les cordes des tarifs (cordes.js). play : false si le navigateur n'autorise pas encore le son
 window.LUTH = {
+  on: () => ac?.state === "running",
   load: () => load("luth").catch(() => { delete files.luth; }),
   async play(m) {
     if (!ac && navigator.userActivation && !navigator.userActivation.hasBeenActive) return false;
@@ -262,7 +263,7 @@ const INSTRUMENTS = {
       } });
       let pos = 60, dir = 1, last; at(pos);
       svg.append(bow);
-      el("path", { d: "M1166-150V730", stroke: BONE, "stroke-width": 7 }, bow);
+      el("path", { d: "M1166-150V730", stroke: "#7a3d18", "stroke-width": 10 }, bow); el("path", { d: "M1166-150V730", stroke: BONE, "stroke-width": 6 }, bow);
       el("path", { d: "M1166-150Q1120 290 1160 730", fill: "none", stroke: "#5b2a12", "stroke-width": 9 }, bow);
       el("path", { d: "M1140 560h26v60h-24Z", fill: DARK }, bow);
       return S;
@@ -498,7 +499,7 @@ const INSTRUMENTS = {
       el("path", { d: "M1180 250 1318 270V310L1180 330Q1192 290 1180 250Z", fill: DARK });
       for (const [y, h] of [[290, 58], [160, 28], [422, 28]]) el("path", { d: `M1060 ${y - h}h14q8 ${h} 0 ${h * 2}h-14q6-${h} 0-${h * 2}Z`, fill: "#b9743a", stroke: DEEP, "stroke-width": 3 });
       // Cordes : deux chanterelles, deux bourdons
-      const strings = [[262, 278, 274, 268, 2.4], [262, 302, 306, 312, 2.4], [120, 262, 160, 262, 4], [134, 318, 422, 318, 4]].map(([x, a, b, c, w], i) => ({ i, x, a, b, c, e: el("path", { class: "string", "stroke-width": w }) }));
+      const strings = [[262, 278, 274, 268, 2.4], [262, 302, 306, 312, 2.4], [120, 262, 160, 262, 4], [134, 318, 422, 318, 4]].map(([x, a, b, c, w], i) => ({ i, x, a, b, c, e: el("path", { class: "string", "stroke-width": w, ...(i > 1 && { style: "stroke:#8a4b22" }) }) }));
       const lay = (s, o) => s.e.setAttribute("d", s.i < 2 ? `M${s.x} ${s.a}L${WX} ${s.b + o}L1066 ${s.b}L1190 ${s.c}` : `M${s.x} ${s.a}L300 ${s.b}L${WX} ${s.b + o}L1066 ${s.b}L1190 ${s.i < 3 ? 256 : 324}`);
       strings.forEach(s => lay(s, 0));
       // Touches, à leur vraie place le long de la corde
@@ -556,7 +557,7 @@ function draw(last) {
 }
 function label() {
   const t = INSTRUMENTS[current][document.documentElement.lang === "en" ? "en" : "fr"];
-  playBtn.textContent = t[0]; hint.textContent = piece ? piece[document.documentElement.lang === "en" ? "en" : "fr"] : t[1]; live?.names?.();
+  playBtn.querySelector("span").textContent = t[0]; hint.textContent = piece ? piece[document.documentElement.lang === "en" ? "en" : "fr"] : t[1]; live?.names?.();
 }
 // Morceaux (morceaux.js) : deux extraits du répertoire puis le morceau du mois, à tour de rôle, même d'une visite à l'autre
 let piece = null;
@@ -604,7 +605,14 @@ svg.addEventListener("pointermove", e => live.move?.(pos(e)));
 svg.addEventListener("pointerleave", () => live.leave?.());
 svg.addEventListener("pointerover", e => { const h = hit(e); if (h !== undefined && ac && e.pointerType !== "touch" && !timers.length) live.hit(h); });
 svg.addEventListener("click", async e => { wake(); stop(); const h = hit(e), p = pos(e), me = live; await prepared(); if (me !== live) return; if (h !== undefined) live.hit(h); else live.click?.(p); });
-const stop = () => { timers.forEach(clearTimeout); timers = []; };
+const stop = () => { timers.forEach(clearTimeout); timers = []; playing(0); };
+// Pendant un morceau : la barre avance, le bouton passe au suivant, et l'on peut arrêter
+const bar = document.querySelector("#progress"), halt = document.querySelector("#halt"); let run;
+function playing(ms) {
+  run?.cancel(); run = null; playBtn.classList.toggle("on", ms > 0); halt.hidden = !ms;
+  if (ms) run = bar.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: ms });
+}
+halt.onclick = () => { stop(); hush(ac.currentTime); playBtn.focus(); };
 playBtn.onclick = async () => {
   wake(); stop(); const me = live; await prepared(); if (me !== live) return; stop();
   const p = piece = nextPiece(), at = new Map(); let end = 0; label();
@@ -614,7 +622,7 @@ playBtn.onclick = async () => {
     const notes = [...c].map(([m, d]) => [m, d * p.temps / 1000 * .96]);
     if (live.chord) live.chord(notes); else notes.forEach(([m, d]) => live.act(m, d));
   }, 60 + t * p.temps));
-  timers.push(setTimeout(stop, 60 + end * p.temps));
+  timers.push(setTimeout(stop, 60 + end * p.temps)); playing(60 + end * p.temps);
 };
-otherBtn.onclick = () => show(draw(current));
+otherBtn.onclick = () => { stop(); show(draw(current)); };
 }

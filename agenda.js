@@ -1,5 +1,6 @@
 // LES DATES DU SITE. C’est le seul fichier à modifier pour annoncer un événement.
 // Dates : année-mois-jour. "image" vide : le logo de l’ARMA s’affiche.
+// Pour une image de concert, si besoin : "rond: true" (logo déjà rond), "ciel: true" (haut presque blanc), "cadrage: 0" ou "1" (garder la gauche ou la droite).
 // Un concert ou une jam passe tout seul dans « Événements passés » le lendemain.
 // "aConfirmer: true" affiche « date à confirmer » : à enlever dès que la date est sûre.
 // "heure" vide : le site affiche « heure à confirmer ». Exemple : heure: "19h30"

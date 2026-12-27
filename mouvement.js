@@ -4,12 +4,12 @@ if (!matchMedia("(prefers-reduced-motion:reduce)").matches && "IntersectionObser
   // sélecteur, mouvement, décalage entre voisins (s)
   const PLAN = [
     ["section h2, .jam h2", "write", 0],
-    [".concerts .when", "left", 0], [".concerts li>div:not(.when)", "rise", 0], [".concerts li>img", "open", 0],
-    [".jam .big, #next", "rise", .12], [".pic", "curtain", 0],
-    [".how .in>div, .three>div", "rise", .14],
-    ["#past-list li", "hang", .13],
-    [".asso .lead", "rise", 0], [".board li>img", "open", .1], [".board li>div", "rise", .1],
-    [".price strong", "left", 0], [".gift figure", "rise", .14]
+    [".concerts li>div:nth-of-type(2), .concerts li>.place", "rise", .08], [".concerts .photo", "open", 0],
+    [".jam .big, #next", "rise", .12],
+    [".three>div", "rise", .14],
+    ["#past-list li", "rise", .1],
+    [".board li>img", "open", .1], [".board li>div", "rise", .1],
+    [".price strong", "rise", 0], [".gift figure", "rise", .14]
   ];
   const watch = new IntersectionObserver(list => {
     for (const { target: e, isIntersecting, boundingClientRect: r } of list) {

@@ -3,8 +3,8 @@ const $ = s => document.querySelector(s), root = document.documentElement;
 
 /* ---------- Dates ---------- */
 const T = {
-  fr: { tbc: "heure à confirmer", none: "Les prochaines dates arrivent bientôt.", soon: ["Bientôt", "La saison se prépare", "Les dates, les lieux et les programmes des prochains concerts seront annoncés ici très bientôt."], date: "Date à confirmer", dates: "Dates à confirmer", also: "Puis les ", zoom: "Agrandir l’affiche : ", next: "Prochaine jam" },
-  en: { tbc: "time to be confirmed", none: "New dates are coming soon.", soon: ["Soon", "The season is taking shape", "Updates coming soon: the dates, venues and programmes of our next concerts will be announced here."], date: "Date to be confirmed", dates: "Dates to be confirmed", also: "Then on ", zoom: "Enlarge the poster: ", next: "Next jam" }
+  fr: { tbc: "heure à confirmer", none: "Les prochaines dates arrivent bientôt.", soon: ["Bientôt", "La saison se prépare", "Les dates, les lieux et les programmes des prochains concerts seront annoncés ici très bientôt."], date: "Date à confirmer", dates: "Dates à confirmer", jams: "Prochaines dates", zoom: "Agrandir l’affiche : ", season: "Dates des concerts", next: "Prochaine jam" },
+  en: { tbc: "time to be confirmed", none: "New dates are coming soon.", soon: ["Soon", "The season is taking shape", "Updates coming soon: the dates, venues and programmes of our next concerts will be announced here."], date: "Date to be confirmed", dates: "Dates to be confirmed", jams: "Upcoming dates", zoom: "Enlarge the poster: ", season: "Concert dates", next: "Next jam" }
 };
 const today = new Date(); today.setHours(0, 0, 0, 0);
 const day = d => new Date(d + "T00:00");
@@ -12,7 +12,7 @@ const add = (p, tag, text, cls) => { const x = document.createElement(tag); if (
 function agenda() {
   const l = root.lang === "en" ? "en" : "fr", t = T[l], loc = l === "en" ? "en-GB" : "fr-CH";
   const fmt = (d, o) => day(d).toLocaleDateString(loc, o);
-  const stamp = (p, d) => { const x = add(p, "time", fmt(d, { day: "numeric", month: "long" })); x.dateTime = d; return x; };
+  const stamp = (p, d) => { const x = add(p, "time"); x.dateTime = d; add(x, "span", String(day(d).getDate())); x.append(" "); add(x, "span", fmt(d, { month: "long" })); return x; };
 
   const clock = h => l === "en" ? h.replace(/(\d)h(\d)/g, "$1:$2").replace(/(\d)h/g, "$1:00").replace("minuit", "midnight") : h;
   const ol = $("#concerts-list"); ol.replaceChildren();
@@ -22,26 +22,36 @@ function agenda() {
     const li = add(ol, "li"), d = (add(add(li, "div", "", "when"), "span", t.soon[0], "soon"), add(li, "div"));
     add(d, "h3", t.soon[1]); add(d, "p", t.soon[2]);
   }
+  const strip = $("#season"); strip.replaceChildren(); strip.hidden = !up.length; strip.setAttribute("aria-label", t.season);
+  const row = add(strip, "div", "", "in");
   for (const c of up) {
-    const li = add(ol, "li"), w = add(li, "div", "", "when");
+    const a = add(row, "a"); a.href = "#concert-" + c.date; add(a, "b", c.titre[l]); add(a, "span", fmt(c.date, { day: "numeric", month: "long" }));
+    const li = add(ol, "li"); li.id = "concert-" + c.date; const w = add(li, "div", "", "when");
     stamp(w, c.date);
     add(w, "span", fmt(c.date, { weekday: "long" }) + ", " + (c.heure ? clock(c.heure) : t.tbc));
     const d = add(li, "div");
-    add(d, "h3", c.titre[l]); add(d, "b", c.artistes[l]); add(d, "p", c.texte[l]); add(d, "p", c.lieu, "place");
-    const i = add(li, "img"); i.alt = ""; i.src = c.image || "img/logo-blanc.svg"; if (!c.image) i.className = "tile";
+    add(d, "h3", c.titre[l]); add(d, "b", c.artistes[l]); add(d, "p", c.texte[l]); add(li, "p", c.lieu, "place");
+    add(li, "div", "", "photo").innerHTML = rosace(c, c.date);
   }
 
   const box = $("#next"); box.replaceChildren();
   const js = JAMS.filter(j => day(j.date) >= today).sort((a, b) => a.date < b.date ? -1 : 1);
   if (!js.length) add(box, "p", t.none);
   else {
-    const rest = js.slice(1), long = { day: "numeric", month: "long" };
+    // Accueil : la prochaine date seulement
     add(box, "p", t.next);
     stamp(box, js[0].date);
-    if (js[0].aConfirmer) add(box, "p", rest.some(j => j.aConfirmer) ? t.dates : t.date, "tbc");
-    add(box, "p", JAM.lieu);
-    add(box, "p", JAM.heure ? clock(JAM.heure) : t.tbc);
-    if (rest.length) add(box, "p", t.also + new Intl.ListFormat(l, { type: "conjunction" }).format(rest.map(j => fmt(j.date, long))) + ".");
+    if (js[0].aConfirmer) add(box, "p", t.date, "tbc");
+    add(box, "p", JAM.lieu.split(",")[0] + (JAM.heure ? ", " + clock(JAM.heure) : ""));
+  }
+  // Page « Jam » : toutes les dates
+  const dates = $("#jam-dates"); dates.replaceChildren();
+  add(dates, "h3", js.length ? t.jams : t.none);
+  if (js.length) {
+    add(dates, "p", JAM.lieu); add(dates, "p", JAM.heure ? clock(JAM.heure) : t.tbc);
+    if (js.some(j => j.aConfirmer)) add(dates, "p", js.length > 1 ? t.dates : t.date, "tbc");
+    const ol = add(dates, "ol");
+    for (const j of js) { const li = add(ol, "li"), d = add(li, "time", fmt(j.date, { day: "numeric", month: "long" })); d.dateTime = j.date; add(li, "span", fmt(j.date, { weekday: "long" })); }
   }
 
   // Événements passés : la liste PASSES, plus les concerts et jams dont la date est derrière nous
@@ -68,7 +78,7 @@ $("#poster").onclick = () => $("#poster").close();
 /* ---------- Langue ---------- */
 function setLang(l) {
   root.lang = l;
-  $("#lang").textContent = l === "fr" ? "English" : "Français";
+  $("#lang").textContent = l === "fr" ? "EN" : "FR"; $("#lang").setAttribute("aria-label", l === "fr" ? "English" : "Français");
   $("#lang").lang = "";
   try { localStorage.setItem("arma-lang", l); } catch {}
   agenda();
