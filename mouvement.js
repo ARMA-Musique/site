@@ -1,6 +1,7 @@
 // Mouvement au défilement : chaque section entre à sa manière, une seule fois.
 // Les cordes entre les concerts et sous les tarifs : voir cordes.js.
-if (!matchMedia("(prefers-reduced-motion:reduce)").matches && "IntersectionObserver" in window) {
+// Si l'appareil demande moins de mouvement, l'entrée devient un simple fondu (style.css).
+if ("IntersectionObserver" in window) {
   // sélecteur, mouvement, décalage entre voisins (s)
   const PLAN = [
     ["section h2, .jam h2", "write", 0],

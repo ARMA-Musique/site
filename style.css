@@ -244,7 +244,12 @@ footer .mail:hover{background-size:0 1px;background-position:100% 100%}
  .board li{grid-template-columns:minmax(0,1fr)}.board img{max-width:240px}
 }
 @media(max-width:420px){.gift .in{grid-template-columns:minmax(0,1fr)}.gift figure{max-width:280px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* « Réduire les animations » : pas de déplacement, seulement des fondus et des couleurs */
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ :not(.w,.mv,header,.top,.season,.concerts,.jam,.asso,.join){transition:none!important}
+ .mv{transition:opacity 1s ease-out var(--d,0s)!important}.mv.wait{opacity:0;transition:none!important}
+}
 /* Le menu déroulant garde son chevron sur grand écran */
 @media(min-width:901px){.menu>button::after{content:"";width:.4em;height:.4em;margin:-.25em 0 0 .5em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}}
 

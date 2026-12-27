@@ -1,5 +1,8 @@
-// Animations liées au défilement de l'accueil. Rien ne bouge si le visiteur a demandé moins d'animations.
-if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+// Animations liées au défilement de l'accueil.
+// Si l'appareil demande moins de mouvement (« Réduire les animations »), version douce : rien ne glisse ni ne grandit,
+// mais les cordes se tracent, la photo s'ouvre, la phrase se remplit et le fond change de couleur.
+{
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)], root = document.body;
 const clamp = x => Math.max(0, Math.min(1, x)), ease = x => 1 - (1 - x) ** 3;
 const top = $(".top"), scene = $("#scene"), title = $("h1"), intro = $(".intro"), jam = $(".jam"), pic = $(".pic"), leads = all(".lead");
@@ -12,6 +15,7 @@ for (const p of leads) p.innerHTML = p.textContent.trim().split(/\s+/).map(w => 
 
 const effects = [
   function opening() { // l'instrument glisse et grandit, le titre part plus vite
+    if (calm) return;
     const p = clamp((scrollY - Math.max(0, top.offsetHeight + bar - H)) / (H * .9));
     set(scene, "transform", p ? `translate3d(${-16 * p}%,${10 * p}%,0) scale(${1 + .45 * p})` : "");
     for (const [e, k] of [[title, 150], [intro, 90]]) { set(e, "transform", p ? `translate3d(0,${-k * p}px,0)` : ""); set(e, "opacity", p ? String(1 - clamp(p * 1.5)) : ""); }
@@ -22,7 +26,7 @@ const effects = [
       set(b.firstElementChild, "clipPath", p < 1 ? `inset(-30px ${(1 - p) * 100}% -30px 0)` : "");
       if (p === 1 && !b.tendue) b.dispatchEvent(new Event("tendue"));
       b.tendue = p === 1;
-      if (t) { const q = ease(clamp(p * 1.7 - .7)); set(t, "transform", q < 1 ? `translate3d(0,${(1 - q) * 115}%,0)` : ""); }
+      if (t && !calm) { const q = ease(clamp(p * 1.7 - .7)); set(t, "transform", q < 1 ? `translate3d(0,${(1 - q) * 115}%,0)` : ""); }
     }
   },
   function photo() { // la photo de la jam s'ouvre pendant que le texte attend
