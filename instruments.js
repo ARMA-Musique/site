@@ -1,4 +1,4 @@
-// L'instrument de la page d'accueil : un autre à chaque visite, jouable à la souris ou au doigt.
+// L'instrument de la page d'accueil : le luth à l'ouverture, les autres avec « Un autre instrument », jouables à la souris ou au doigt.
 // Sons : vrais enregistrements du dossier sons/ (sources dans sons/CREDITS.md), une note tous les 2 à 4 demi-tons.
 // Un instrument absent de SAMPLES est joué par un son calculé dans le navigateur.
 {
@@ -545,15 +545,12 @@ const INSTRUMENTS = {
   }
 };
 
-/* ---------- Choix de l'instrument : tous passent une fois avant qu'un seul ne revienne ---------- */
-const names = Object.keys(INSTRUMENTS); let current, live, timers = [];
-function draw(last) {
-  let bag = [];
-  try { const s = JSON.parse(localStorage.getItem("arma-instruments")) || {}; bag = (s.bag || []).filter(n => names.includes(n)); last ??= s.last; } catch {}
-  if (!bag.length) { bag = names.slice(); for (let i = bag.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [bag[i], bag[j]] = [bag[j], bag[i]]; } if (bag[0] === last) bag.push(bag.shift()); }
-  const n = bag.shift();
-  try { localStorage.setItem("arma-instruments", JSON.stringify({ bag, last: n })); } catch {}
-  return n;
+/* ---------- Choix de l'instrument : toujours le luth d'abord, puis les autres dans le désordre, chacun une fois avant de recommencer ---------- */
+const names = Object.keys(INSTRUMENTS); let current, live, timers = [], bag = [];
+function draw() {
+  if (!current) return "luth";
+  if (!bag.length) { bag = names.filter(n => n !== current); for (let i = bag.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [bag[i], bag[j]] = [bag[j], bag[i]]; } }
+  return bag.shift();
 }
 function label() {
   const t = INSTRUMENTS[current][document.documentElement.lang === "en" ? "en" : "fr"];
@@ -624,5 +621,5 @@ playBtn.onclick = async () => {
   }, 60 + t * p.temps));
   timers.push(setTimeout(stop, 60 + end * p.temps)); playing(60 + end * p.temps);
 };
-otherBtn.onclick = () => { stop(); show(draw(current)); };
+otherBtn.onclick = () => { stop(); show(draw()); };
 }
