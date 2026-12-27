@@ -21,11 +21,11 @@ const CONCERTS = [];
 // Événements passés, avec leur affiche.
 const PASSES = [
   {
-    date: "2026-12-17", heure: "19h30 – minuit", lieu: "Flocky la Loutre, Genève", image: "img/jam-2026-12.jpg",
+    date: "2026-12-17", heure: "19h30 – minuit", lieu: "Flocky la Loutre, Genève", image: "img/affiche-2026-12.jpg",
     titre: { fr: "Jam à l’ancienne, édition Noël", en: "Jam à l’ancienne, Christmas edition" }
   },
   {
-    date: "2026-11-25", heure: "19h30 – minuit", lieu: "Flocky la Loutre, Genève", image: "img/jam-2026-11.jpg",
+    date: "2026-11-25", heure: "19h30 – minuit", lieu: "Flocky la Loutre, Genève", image: "img/affiche-2026-11.jpg",
     titre: { fr: "Jam à l’ancienne", en: "Jam à l’ancienne" }
   },
   {
@@ -34,7 +34,7 @@ const PASSES = [
     texte: { fr: "41 dossiers reçus pour notre première saison.", en: "41 applications received for our first season." }
   },
   {
-    date: "2026-10-31", heure: "20h", lieu: "Ragtime, Genève", image: "img/jam-2026-10.jpg",
+    date: "2026-10-31", heure: "20h", lieu: "Ragtime, Genève", image: "img/affiche-2026-10.jpg",
     titre: { fr: "Halloween jam à l’ancienne", en: "Halloween jam à l’ancienne" },
     texte: { fr: "Notre toute première jam : diminutions diaboliques et madrigaux meurtriers.", en: "Our very first jam: dingy diminutions and murderous madrigals." }
   }
