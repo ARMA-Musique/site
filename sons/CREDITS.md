@@ -7,7 +7,7 @@ Les notes ont été découpées, accordées, ramenées au même niveau et parfoi
 | Clavecin, flûte à bec basse, orgue Renaissance | [Versilian Community Sample Library](https://github.com/sgossner/VCSL) (Harpsichord, French, pour le clavier du bas ; Harpsichord, English, pour celui du haut et le jeu de luth ; Baroque Bass Recorder ; Renaissance Organ, jeux de 8 et 4 pieds ; Pipe Organ, enregistré par Simon Dalzell, Ivy Audio, pour le grand jeu) | CC0 1.0 |
 | Principale 8′ de l'orgue | Montre 8′ enregistrée par Lars Palo, jeu de démonstration de [GrandOrgue](https://github.com/GrandOrgue). Notes découpées, transposées et prolongées | [CC BY-SA 2.5 SE](https://creativecommons.org/licenses/by-sa/2.5/se/), y compris les fichiers `principal-*.mp3` |
 | Vielle à roue | sdeepspeeds, Freesound : [bourdon](https://freesound.org/people/sdeepspeeds/sounds/328235/) et [chanterelle](https://freesound.org/people/sdeepspeeds/sounds/329085/). Les notes viennent de deux hauteurs enregistrées, transposées | CC0 1.0 |
-| Viole de gambe | Kristina Wolfe, [Orchidea viola da gamba](https://www.orch-idea.org/datasets/) | CC BY 4.0 |
+| Viole de gambe | Kristina Wolfe, [Orchidea viola da gamba](https://www.orch-idea.org/datasets/) (notes jouées doucement, aigus adoucis, au diapason de 415 Hz) | CC BY 4.0 |
 | Luth | Projet E-LAUTE, enregistrements ci-dessous | CC BY-SA 4.0, y compris les fichiers `luth-*.mp3` |
 
 Luth :
@@ -26,3 +26,10 @@ Les morceaux de `morceaux.js` sont de courts extraits, retranscrits, parfois tra
 - [Mutopia](https://www.mutopiaproject.org/) : Bach, Bourrée BWV 996 (Rudy Matela, CC0) ; Bach, Variations Goldberg (JD Erickson, CC BY-SA 4.0) ; Haendel, Sonate HWV 369 (Björn Sothmann, CC BY-SA 4.0) ; Vivaldi, Le Printemps (éditeur anonyme, CC BY-SA 4.0) ; Gruber, Douce nuit (Daniel Widyanto, CC BY-SA 4.0) ; Adeste fideles (Matt Corks, CC0) ; The First Noel (Steve Dunlop, CC0).
 - [Collection de partitions pour violoncelle](https://github.com/cellist/lilypond-sheet-music) : Ortiz, Recercada segunda ; Frescobaldi, Bergamasca ; God Rest You Merry, Gentlemen (harmonie de John Stainer) ; Leontovytch, Chtchedryk.
 - Jingle Bells : mélodie du refrain, écrite de mémoire.
+
+Morceaux de chaque semaine (`SEMAINES`), depuis janvier 2027 :
+
+- Presque tous viennent de la [collection de partitions pour violoncelle](https://github.com/cellist/lilypond-sheet-music), que son auteur invite à utiliser et à partager.
+- Verdi, La donna è mobile (mélodie) : corpus de [music21](https://github.com/cuthbertLab/music21).
+- Écrits pour le site à partir de la musique du domaine public : Bach, Prélude BWV 846 ; Mozart, KV 545 ; Beethoven, La Lettre à Élise ; Offenbach, cancan ; Auld Lang Syne ; Sur le pont d'Avignon ; J'ai du bon tabac.
+- Accompagnements écrits pour le site : Scarborough Fair, Loch Lomond et Londonderry Air au luth ; Be Thou My Vision et Oh When the Saints à l'orgue.

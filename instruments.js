@@ -22,7 +22,7 @@ const hz = (m, a4) => a4 * 2 ** ((m - 69) / 12);
 // Enregistrements : fichiers sons/<nom>-<note midi>.mp3, accordés à la = 440 Hz
 const SAMPLES = {
   luth: { notes: [43, 45, 48, 50, 53, 55, 58, 60, 63, 65, 67, 69, 72], a4: 415, vol: 1 },
-  viole: { notes: [38, 41, 47, 50, 53, 55, 61, 64, 67], a4: 415, vol: .9 },
+  viole: { notes: [38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 59, 61, 63, 65, 68], a4: 415, vol: .68, bow: { 38: 2.34243, 40: 2.34143, 42: 2.32408, 44: 2.32032, 46: 2.33143, 48: 2.33048, 50: 2.33701, 52: 2.35011, 54: 2.34605, 56: 2.34608, 58: 2.29272, 59: 2.33236, 61: 2.34689, 63: 2.33905, 65: 2.33537, 68: 2.34732 } }, // jouée liée, voir bowed()
   clavecin: { notes: [34, 38, 42, 46, 50, 54, 58, 62, 66, 70, 74, 78, 82], a4: 415, vol: .8 },
   clavecin2: { notes: [34, 38, 42, 46, 50, 54, 58, 62, 66, 70, 74, 78, 82], a4: 415, vol: .75 }, // clavier du haut
   jeudeluth: { notes: [34, 38, 42, 46, 50, 54, 58, 62, 66, 70, 74, 78, 82], a4: 415, vol: .9 },
@@ -45,10 +45,30 @@ function sampled(name, m, dur, poly, gain = 1) {
   const set = sounds[name]; if (!set) return false;
   const { a4, vol } = SAMPLES[name], want = m + 12 * Math.log2(a4 / 440), t = ac.currentTime;
   const [k, b] = set.reduce((p, q) => Math.abs(q[0] - want) < Math.abs(p[0] - want) ? q : p);
+  if (SAMPLES[name].bow) return bowed(b, SAMPLES[name].bow[k], 2 ** ((want - k) / 12), dur || .9, vol * gain);
   const s = ac.createBufferSource(), v = ac.createGain(); s.buffer = b; s.playbackRate.value = 2 ** ((want - k) / 12);
   v.gain.setValueAtTime(vol * gain, t); s.connect(v).connect(out);
   s.start(t);
   if (dur) { v.gain.setTargetAtTime(0, t + dur, .05); s.stop(t + dur + .4); if (!poly) { hush(t); mono = { v, all: [s] }; } }
+  return v;
+}
+// Viole : chaque fichier est un son tenu et régulier, qui tourne en boucle (loop : longueur de la boucle, en secondes).
+// L'archet entre en douceur, la note précédente s'éteint sous la suivante, et une petite salle prolonge le tout.
+let room;
+function bowed(b, loop, rate, dur, vol) {
+  const t = ac.currentTime, s = ac.createBufferSource(), v = ac.createGain(), tied = mono && mono.end > t - .15;
+  if (!room) {
+    const n = ac.sampleRate * 1.3 | 0, ir = ac.createBuffer(2, n, ac.sampleRate), wet = ac.createGain(); room = ac.createConvolver();
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let low = 0; for (let i = 0; i < n; i++) { low += (Math.random() * 2 - 1 - low) * .22; d[i] = low * Math.min(1, i / 600) * Math.exp(-5.5 * i / n); } }
+    room.buffer = ir; wet.gain.value = .3; room.connect(wet).connect(out);
+  }
+  s.buffer = b; s.playbackRate.value = rate; s.loop = true; s.loopStart = .7; s.loopEnd = .7 + loop;
+  if (mono) { const o = mono.v.gain; o.cancelScheduledValues(t); o.setTargetAtTime(0, t, .07); mono.all.forEach(x => { try { x.stop(t + .6); } catch {} }); }
+  v.gain.setValueAtTime(0, t); v.gain.setTargetAtTime(vol * .85, t, tied ? .035 : .06); // attaque
+  if (dur > .5) v.gain.setTargetAtTime(vol, t + .25, .3); // les notes longues s'ouvrent un peu
+  v.gain.setTargetAtTime(0, t + dur, .11); s.connect(v); v.connect(out); v.connect(room);
+  s.start(t, Math.random() * .4); s.stop(t + dur + .9);
+  mono = { v, all: [s], end: t + dur };
   return v;
 }
 function hush(t) { if (mono) { mono.v.gain.cancelScheduledValues(t); mono.v.gain.setTargetAtTime(0, t, .02); mono.all.forEach(x => { try { x.stop(t + .15); } catch {} }); } }
@@ -556,7 +576,7 @@ function label() {
   const t = INSTRUMENTS[current][document.documentElement.lang === "en" ? "en" : "fr"];
   playBtn.querySelector("span").textContent = t[0]; hint.textContent = piece ? piece[document.documentElement.lang === "en" ? "en" : "fr"] : t[1]; live?.names?.();
 }
-// Morceaux (morceaux.js) : deux extraits du répertoire puis le morceau du mois, à tour de rôle, même d'une visite à l'autre
+// Morceaux (morceaux.js) : trois par instrument, à tour de rôle, même d'une visite à l'autre ; ils changent chaque lundi
 let piece = null;
 const STEP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 function read(voice) {
@@ -568,15 +588,19 @@ function read(voice) {
   }
   return l;
 }
+const swissDay = () => new Date().toLocaleDateString("sv", { timeZone: "Europe/Zurich" });
+// Numéro de la semaine depuis PREMIER_LUNDI ; négatif avant
+const weekNow = () => Math.floor((Date.parse(swissDay()) - Date.parse(PREMIER_LUNDI)) / 6048e5);
+let turn;
 function nextPiece() {
-  const month = new Date().toLocaleDateString("sv", { timeZone: "Europe/Zurich" }).slice(0, 7), ofMonth = MORCEAU_DU_MOIS[month]?.[current];
-  const list = ofMonth ? [...MORCEAUX[current], ofMonth] : MORCEAUX[current];
-  let at = {}; try { at = JSON.parse(localStorage.getItem("arma-morceaux")) || {}; } catch {}
-  const i = (seen[current] ?? at[current] ?? 0) % list.length; seen[current] = at[current] = i + 1;
-  try { localStorage.setItem("arma-morceaux", JSON.stringify(at)); } catch {}
+  const week = weekNow(), ofMonth = MORCEAU_DU_MOIS[swissDay().slice(0, 7)]?.[current];
+  const list = week >= 0 ? SEMAINES[week % SEMAINES.length][current] : ofMonth ? [...MORCEAUX[current], ofMonth] : MORCEAUX[current];
+  try { turn ??= JSON.parse(localStorage.getItem("arma-morceaux")); } catch {}
+  if (turn?.semaine !== week) turn = { semaine: week };
+  const i = (turn[current] || 0) % list.length; turn[current] = i + 1;
+  try { localStorage.setItem("arma-morceaux", JSON.stringify(turn)); } catch {}
   return list[i];
 }
-const seen = {};
 // Écran étroit : on cadre sur la partie qui se joue. Écran large : on montre tout.
 function fit() {
   const { clientWidth: w, clientHeight: h } = svg; if (!w || !h) return;
