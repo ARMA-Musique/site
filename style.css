@@ -148,7 +148,7 @@ header nav .cta>div{left:auto;right:0}
 .jams{background:var(--wood)}.jams h2,.jams time{color:var(--red)}
 body:has(#jams:not([hidden])) header{background:var(--wood)}
 .jams>.in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,6vw,96px) var(--gap)}
-.jams .in>:nth-child(n+3){grid-column:1/-1}.jams .big{margin-bottom:36px}
+.jams .in>:nth-child(n+3){grid-column:1/-1}.jams .big{margin-bottom:36px}.jams .premier{margin:-16px 0 36px;font-size:20px;line-height:1.45;max-width:34em}
 .about img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:50% 30%}
 #jam-dates p{font-size:19px}#jam-dates h3{margin:12px 0}
 #jam-dates ol{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--thin)}
