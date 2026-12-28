@@ -1,4 +1,4 @@
-// Les menus « Concerts » et « L’association », et les pages à part : chaque <section class="page"> ne s’affiche que lorsqu’on l’ouvre (#jams, #passes, #comite, #don).
+// Les menus « Concerts » et « L’association », et les pages à part : chaque <section class="page"> ne s’affiche que lorsqu’on l’ouvre (#jams, #passes, #comite, #don, #mentions).
 {
 for (const menu of document.querySelectorAll(".menu")) {
   const tab = menu.querySelector("button"), list = menu.querySelector("div");
