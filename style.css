@@ -30,8 +30,9 @@ header img{display:block;width:124px;height:auto}
 header nav{display:flex;align-items:center;gap:32px;margin-left:auto}
 header nav a,.menu>button{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/0 1px no-repeat;transition:background-size .35s var(--e)}
 header nav a:hover,.menu>button:hover,.menu>button[aria-expanded=true]{background-size:100% 1px}
-header nav .cta{order:1;padding:0 22px;border:1px solid currentColor;border-radius:99px;background:none;transition:background .25s,color .25s}
-header nav .cta:hover{background:var(--red);color:#fff}
+header nav .cta{order:1}header nav .cta>button{padding:0 22px;border:1px solid currentColor;border-radius:99px;background:none;transition:background .25s,color .25s}
+header nav .cta>button:is(:hover,[aria-expanded=true]){background:var(--red);color:#fff}
+header nav .cta>div{left:auto;right:0}
 #lang,#burger{min-height:44px;min-width:44px;padding:0;border:0;background:none;cursor:pointer}
 #lang:hover{text-decoration:underline;text-underline-offset:.3em}
 #burger{display:none}
@@ -115,8 +116,26 @@ header nav .cta:hover{background:var(--red);color:#fff}
 
 /* Adhésion */
 .join{background:var(--rose)}.join h2,.price strong{color:var(--red)}
-.join .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px var(--gap);align-items:end}
-.join h2+p,.join h2~p{margin-top:20px}.join h2+p{margin-top:36px}.join p:has(.btn){margin-top:36px}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px var(--gap);margin-top:clamp(40px,5vw,80px)}
+#adhesion .deux>div{border-top:1px solid var(--thin);padding-top:26px}
+#adhesion h3{font-size:clamp(34px,3.6vw,58px);line-height:1;color:var(--red)}
+.join .deux p{margin-top:20px;max-width:34em}.join .deux p:has(.btn){margin-top:36px}
+.join .row{display:flex;flex-wrap:wrap;gap:12px}.aussi{margin-top:clamp(48px,5vw,80px)}
+.join .big{margin-bottom:0}.titre{margin-top:clamp(64px,7vw,112px);font-size:clamp(30px,3vw,48px);color:var(--red)}
+.titre+.three{margin-top:36px}.amis .big+.row,.amis .paliers~.row{margin-top:36px}.amis .paliers~.big{margin-top:clamp(64px,7vw,112px)}
+/* Cercle des ami·e·s */
+.paliers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px var(--gap);margin-top:36px;align-items:start}
+.paliers>div{border-top:1.5px solid var(--red);padding-top:24px}
+.paliers strong{display:block;margin:18px 0 12px;font:400 clamp(52px,5.6vw,92px)/.86 Forum,Georgia,serif;letter-spacing:-.03em;color:var(--red);white-space:nowrap}
+@media(min-width:1200px){.paliers{grid-template-columns:repeat(4,minmax(0,1fr))}.paliers strong{font-size:clamp(46px,4vw,76px)}}
+.paliers ul{list-style:none;margin:24px 0 0;padding:0}.paliers li{padding:14px 0;border-top:1px solid var(--line)}
+.vide{border:1.5px solid var(--red);padding:26px 26px 30px}.vide p{margin-top:12px;color:var(--soft)}.paliers .btn{margin-top:22px}.vide .row{margin-top:22px}
+#formulaire{max-width:836px;margin:12px -8px 0}#formulaire iframe{display:block;width:100%;border:0}#inscription .saisie.row{margin-top:28px}#inscription [hidden]{display:none}
+.prix{margin-top:28px;font:400 clamp(52px,5.6vw,92px)/.9 Forum,Georgia,serif;letter-spacing:-.03em;color:var(--red)}
+.codes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px var(--gap);margin:48px 0;align-items:start}.codes figure{margin:0}.codes img{display:block;width:100%;height:auto;background:#fff}.codes figcaption{margin-top:12px}.codes .iban{color:var(--soft)}.codes .row{margin:18px 0 8px}
+@media(max-width:900px){.codes{grid-template-columns:repeat(2,minmax(0,1fr))}.codes>div{grid-column:1/-1}}
+@media(max-width:420px){.codes{grid-template-columns:minmax(0,1fr)}.codes figure{max-width:280px}}
+.limite{margin-top:40px;font-weight:700}.inscription{margin-top:28px}.inscription ol{margin:16px 0 0;padding-left:1.2em}.inscription li+li{margin-top:6px}
 .price{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px 20px;padding:26px 0;border-bottom:1px solid var(--thin)}
 .price strong{font:400 clamp(52px,6.4vw,104px)/.86 Forum,Georgia,serif;letter-spacing:-.03em;white-space:nowrap}
 .price b{font:400 28px/1.15 Forum,Georgia,serif}.price span{display:block}
@@ -227,8 +246,8 @@ footer .mail:hover{background-size:0 1px;background-position:100% 100%}
  .menu>div{position:static;box-shadow:none;padding:8px 0 12px;background:none;border-bottom:1px solid var(--thin)}
  .menu>button[aria-expanded=true]{border-bottom-color:transparent}
  .menu>div a{margin:0;width:auto;font-size:21px}
- header nav .cta{order:0;border:0;border-radius:0;justify-content:center;margin-top:28px;min-height:60px;background:var(--red)!important;color:#fff;font:700 20px "Alegreya Sans",sans-serif;order:1;border-radius:99px}
- .head,.jam,.jams>.in,.how,.join .in,.three{grid-template-columns:minmax(0,1fr)}
+ header nav .cta{order:0}header nav .cta>button{border:0;border-bottom:1px solid var(--thin);border-radius:0;padding:13px 0}header nav .cta>button:is(:hover,[aria-expanded=true]){color:inherit}
+ .head,.jam,.jams>.in,.how,.deux,.paliers,.three{grid-template-columns:minmax(0,1fr)}
  .how,.three{gap:32px}
  .asso .lead{width:auto;margin-left:0}
  .next{padding-inline:var(--gut)}
