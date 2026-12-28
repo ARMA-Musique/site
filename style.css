@@ -135,7 +135,7 @@ header nav .cta>div{left:auto;right:0}
 .codes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px var(--gap);margin:48px 0;align-items:start}.codes figure{margin:0}.codes img{display:block;width:100%;height:auto;background:#fff}.codes figcaption{margin-top:12px}.codes .iban{color:var(--soft)}.codes .row{margin:18px 0 8px}
 @media(max-width:900px){.codes{grid-template-columns:repeat(2,minmax(0,1fr))}.codes>div{grid-column:1/-1}}
 @media(max-width:420px){.codes{grid-template-columns:minmax(0,1fr)}.codes figure{max-width:280px}}
-.limite{margin-top:40px;font-weight:700}.inscription{margin-top:28px}.inscription ol{margin:16px 0 0;padding-left:1.2em}.inscription li+li{margin-top:6px}
+.limite{margin-top:40px;font-weight:700}.paliers .reste{margin-top:14px;font-weight:700}.inscription{margin-top:28px}.inscription ol{margin:16px 0 0;padding-left:1.2em}.inscription li+li{margin-top:6px}
 .price{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px 20px;padding:26px 0;border-bottom:1px solid var(--thin)}
 .price strong{font:400 clamp(52px,6.4vw,104px)/.86 Forum,Georgia,serif;letter-spacing:-.03em;white-space:nowrap}
 .price b{font:400 28px/1.15 Forum,Georgia,serif}.price span{display:block}
