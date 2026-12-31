@@ -2,7 +2,7 @@
 {
 const TALLY = "dbP5Qd"; // l’identifiant du formulaire dans Tally
 const page = document.querySelector("#inscription"), pay = page.querySelector(".payer"), price = pay.querySelector(".prix");
-const PRIX = { 1: "CHF 100", 2: "CHF 300", 3: "CHF 750", 4: "CHF 2’000" };
+const PRIX = { 1: "CHF 95", 2: "CHF 275", 3: "CHF 500", 4: "CHF 1’000" };
 let tier = "", frame = null;
 
 function step(paying) {
@@ -45,8 +45,8 @@ addEventListener("message", e => {
   let sent; try { sent = JSON.parse(e.data); } catch { return; }
   if (sent.event !== "Tally.FormSubmitted") return;
   const field = (sent.payload.fields || []).find(f => /^Votre palier/.test(f.title));
-  const choice = JSON.stringify(field?.answer || "").match(/CHF (1|3|7|2)/);
-  if (choice) tier = { 1: 1, 3: 2, 7: 3, 2: 4 }[choice[1]];
+  const choice = JSON.stringify(field?.answer || "").match(/Tier (one|two|three|four)/);
+  if (choice) tier = { one: 1, two: 2, three: 3, four: 4 }[choice[1]];
   step(true);
   scrollTo({ top: 0, behavior: "instant" });
   pay.querySelector("h2").focus({ preventScroll: true });
