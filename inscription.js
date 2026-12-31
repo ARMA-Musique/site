@@ -45,8 +45,8 @@ addEventListener("message", e => {
   let sent; try { sent = JSON.parse(e.data); } catch { return; }
   if (sent.event !== "Tally.FormSubmitted") return;
   const field = (sent.payload.fields || []).find(f => /^Votre palier/.test(f.title));
-  const choice = JSON.stringify(field?.answer || "").match(/(Mélomane|Ami de l’ensemble|Donateur|Grand Mécène)/);
-  if (choice) tier = { "Mélomane": 1, "Ami de l’ensemble": 2, "Donateur": 3, "Grand Mécène": 4 }[choice[1]];
+  const choice = JSON.stringify(field?.answer || "").match(/(Mélomane|Ami de l’ensemble|Bienfaiteur|Grand Mécène)/);
+  if (choice) tier = { "Mélomane": 1, "Ami de l’ensemble": 2, "Bienfaiteur": 3, "Grand Mécène": 4 }[choice[1]];
   step(true);
   scrollTo({ top: 0, behavior: "instant" });
   pay.querySelector("h2").focus({ preventScroll: true });
