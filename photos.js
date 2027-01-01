@@ -3,7 +3,7 @@
   const box = document.querySelector(".pic"), first = box.querySelector("img"), still = matchMedia("(prefers-reduced-motion:reduce)");
   const imgs = PHOTOS_JAM.map((p, i) => {
     if (!i) { first.src = p.image; return first; }
-    const e = new Image(); e.dataset.src = p.image; if (p.haut) e.className = "top-edge"; box.append(e); return e;
+    const e = new Image(); e.dataset.src = p.image; box.append(e); return e;
   });
   let now = 0, timer = 0, visible = false, paused = still.matches;
   const load = i => { const e = imgs[i % imgs.length]; if (e.dataset.src) { e.src = e.dataset.src; delete e.dataset.src; } return e; };

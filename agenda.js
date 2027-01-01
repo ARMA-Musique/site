@@ -42,7 +42,7 @@ const PASSES = [
 
 // Photos de la jam. Avec une seule ligne, la photo reste fixe ; avec plusieurs, elles se succèdent toutes les cinq secondes.
 // Pour en ajouter une : la mettre dans img/ et ajouter une ligne ci-dessous.
-// "haut: true" garde le haut de la photo, quand une tête est près du bord.
+// Les photos sont montrées entières : choisir des photos en largeur, de même format que la première.
 const PHOTOS_JAM = [
   { image: "img/jam-noel-accueil-1.jpg", fr: "Deux flûtes à bec et un luth pendant la jam de Noël", en: "Two recorders and a lute at the Christmas jam" },
   { image: "img/jam-noel-accueil-2.jpg", fr: "Flûtes et instruments à cordes pincées autour d’un pupitre pendant la jam de Noël", en: "Recorders and plucked strings around a music stand at the Christmas jam" },
