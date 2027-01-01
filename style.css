@@ -3,7 +3,7 @@
 @font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
 /* Couleurs : le bordeaux du logo sur des tons clairs. Rose pâle (ouverture, adhésion, événements passés), bois clair (jam), bordeaux plein (boutons, pied de page) */
 :root{color-scheme:light;--red:#702222;--rose:#f8e7e3;--wood:#f8e8cb;--spruce:#e6bd78;--bg:#fff;--ink:#2a1212;--soft:#735050;--line:#e2cfcb;--link:#702222;
- --gut:clamp(20px,4.6vw,72px);--gap:clamp(24px,3vw,48px);--bar:76px;--e:cubic-bezier(.2,.7,.2,1);--thin:#70222240}
+ --gut:clamp(20px,4.6vw,72px);--gap:clamp(24px,3vw,48px);--bar:76px;--e:cubic-bezier(.2,.7,.2,1);--thin:#70222240;--coin:clamp(16px,1.9vw,28px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 "Alegreya Sans",Candara,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -93,15 +93,15 @@ header nav .cta>div{left:auto;right:0}
 .concerts li:hover .ph{transform:scale(1.05)}
 
 /* Jam */
-.jam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--wood)}
-.pic{position:relative;overflow:hidden;max-height:1040px}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.jam{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;background:var(--wood)}
+/* Photos entières, jamais rognées, coins arrondis */
+.pic{position:relative;overflow:hidden;border-radius:var(--coin);margin-right:var(--gut)}.pic img{width:100%;height:auto;display:block}
 .next{padding:clamp(64px,8vw,128px) var(--gap) clamp(64px,8vw,128px) max(var(--gut),calc((100vw - 1520px)/2 + var(--gut)));display:flex;flex-direction:column;justify-content:center}
 .big{font:400 clamp(24px,2.1vw,33px)/1.22 Forum,Georgia,serif;margin:22px 0 clamp(36px,4vw,64px);max-width:26em}
 #next>p:first-child{color:#6e4a3a}.jam h2,.next time{color:var(--red)}
 .next time{display:block;font:400 clamp(64px,8.6vw,140px)/.88 Forum,Georgia,serif;letter-spacing:-.035em;margin:8px 0 20px -.03em}
 #next p{font-size:19px}.tbc{font-weight:700}
-.many img{opacity:0;transition:opacity 1.4s}.many img.on{opacity:1}.many img~img{position:absolute;inset:0}
-.pic img.top-edge{object-position:50% 0;animation:none}
+.many img{opacity:0;transition:opacity 1.4s}.many img.on{opacity:1}.many img~img{position:absolute;inset:0;height:100%;object-fit:contain}
 .pause{position:absolute;right:14px;bottom:14px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#240a0ab3;color:#fff;cursor:pointer}
 .more{margin-top:40px}
 .how,.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px var(--gap)}
@@ -149,7 +149,10 @@ header nav .cta>div{left:auto;right:0}
 body:has(#jams:not([hidden])) header{background:var(--wood)}
 .jams>.in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,6vw,96px) var(--gap)}
 .jams .in>:nth-child(n+3){grid-column:1/-1}.jams .big{margin-bottom:36px}.jams .premier{margin:-16px 0 36px;font-size:20px;line-height:1.45;max-width:34em}
-.about img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:50% 30%}
+.about img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:50% 30%;border-radius:var(--coin)}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,24px)}.photos h3{grid-column:1/-1;margin-bottom:12px}
+.photos figure{margin:0}.photos img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:900px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.photos figure:first-of-type{grid-column:1/-1}}
 #jam-dates p{font-size:19px}#jam-dates h3{margin:12px 0}
 #jam-dates ol{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--thin)}
 #jam-dates li{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--thin)}
@@ -223,10 +226,8 @@ footer .mail:hover{background-size:0 1px;background-position:100% 100%}
  .open{clip-path:inset(0)}.open.wait{clip-path:inset(100% 0 0 0)}
  .photo.open{clip-path:circle(50%)}.photo.open.wait{clip-path:circle(0)}
  .curtain{clip-path:inset(0)}.curtain.wait{clip-path:inset(0 0 0 100%)}
- @supports(animation-timeline:view()){.pic img:not(.top-edge){animation:drift linear both;animation-timeline:view()}}
  ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 }
-@keyframes drift{from{transform:scale(1.14) translateY(-5%)}to{transform:scale(1.14) translateY(5%)}}
 
 @media(max-width:1100px){.photo{margin-left:0}header nav{gap:22px}header .in{gap:22px}.concerts li{grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr)}.concerts .place{grid-column:2;grid-row:3;padding:0;font-weight:700}.concerts .photo{grid-column:3;grid-row:2/span 2}}
 @media(max-width:900px){
@@ -250,7 +251,7 @@ footer .mail:hover{background-size:0 1px;background-position:100% 100%}
  .head,.jam,.jams>.in,.how,.deux,.paliers,.three{grid-template-columns:minmax(0,1fr)}
  .how,.three{gap:32px}
  .asso .lead{width:auto;margin-left:0}
- .next{padding-inline:var(--gut)}
+ .next{padding-inline:var(--gut)}.pic{margin:0 12px 12px}
  .gift .in{grid-template-columns:repeat(2,minmax(0,1fr))}.gift .in>div{grid-column:1/-1}
  .past ul{grid-template-columns:repeat(2,minmax(0,1fr))}
  .board li>div{display:block}.board b{display:block;margin:6px 0 14px}
@@ -282,8 +283,7 @@ footer .mail:hover{background-size:0 1px;background-position:100% 100%}
 .defile .when{clip-path:inset(-4px -20px -10px -20px)}
 .defile .pic{will-change:clip-path}
 @media(min-width:901px) and (min-height:700px){
- .defile .jam{height:165vh;align-items:start}
- .defile :is(.next,.pic){position:sticky;top:var(--bar);height:calc(100vh - var(--bar));max-height:none}
+ .defile .jam{min-height:calc(100vh - var(--bar))}
  .defile .next{padding-block:24px}.defile .big{margin:16px 0 28px}
 }
 .w{transition:color .35s;color:var(--red)}.w.off{color:#ecd3cd}

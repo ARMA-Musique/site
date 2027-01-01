@@ -5,7 +5,7 @@
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)], root = document.body;
 const clamp = x => Math.max(0, Math.min(1, x)), ease = x => 1 - (1 - x) ** 3;
-const top = $(".top"), scene = $("#scene"), title = $("h1"), intro = $(".intro"), jam = $(".jam"), pic = $(".pic"), leads = all(".lead");
+const top = $(".top"), scene = $("#scene"), title = $("h1"), intro = $(".intro"), pic = $(".pic"), leads = all(".lead");
 let H = innerHeight, bar = 0;
 // Avancement d'un élément : 0 quand son haut est à la hauteur a de l'écran, 1 à la hauteur b
 const along = (e, a, b) => clamp((a * H - e.getBoundingClientRect().top) / ((a - b) * H));
@@ -29,10 +29,9 @@ const effects = [
       if (t && !calm) { const q = ease(clamp(p * 1.7 - .7)); set(t, "transform", q < 1 ? `translate3d(0,${(1 - q) * 115}%,0)` : ""); }
     }
   },
-  function photo() { // la photo de la jam s'ouvre pendant que le texte attend
-    const r = jam.getBoundingClientRect(), pinned = getComputedStyle(pic).position === "sticky";
-    const k = 1 - ease(pinned ? clamp((bar + H * .25 - r.top) / (r.height - H + bar + H * .1)) : along(pic, .95, .25));
-    set(pic, "clipPath", k ? `inset(${k * 34}% ${k * 30}% ${k * 34}% ${k * 30}%)` : "");
+  function photo() { // la photo de la jam s'ouvre en arrivant, puis reste entière
+    const k = 1 - ease(along(pic, .95, .55));
+    set(pic, "clipPath", k ? `inset(${k * 34}% ${k * 30}% round var(--coin))` : "");
   },
   function words() { // la phrase de l'association, mot à mot
     for (const p of leads) if (p.offsetHeight) { const n = Math.round(along(p, .85, .35) * p.children.length); [...p.children].forEach((w, i) => w.classList.toggle("off", i >= n)); }
