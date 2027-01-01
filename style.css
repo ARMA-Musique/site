@@ -150,6 +150,9 @@ body:has(#jams:not([hidden])) header{background:var(--wood)}
 .jams>.in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,6vw,96px) var(--gap)}
 .jams .in>:nth-child(n+3){grid-column:1/-1}.jams .big{margin-bottom:36px}.jams .premier{margin:-16px 0 36px;font-size:20px;line-height:1.45;max-width:34em}
 .about img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:50% 30%}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,24px)}.photos h3{grid-column:1/-1;margin-bottom:12px}
+.photos figure{margin:0}.photos img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:900px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.photos figure:first-of-type{grid-column:1/-1}}
 #jam-dates p{font-size:19px}#jam-dates h3{margin:12px 0}
 #jam-dates ol{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--thin)}
 #jam-dates li{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--thin)}
