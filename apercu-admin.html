@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Aperçu</title>
+</head>
+<body>
+<script>
+// Aperçu utilisé par la page d’administration (admin/). Il ne fonctionne que dans son cadre isolé (sandbox) :
+// ouvert directement, il ne fait rien, pour que personne ne puisse y glisser du contenu sous l’adresse du site.
+if (self.origin === "null" && parent !== self) {
+  addEventListener("message", e => {
+    if (e.source !== parent || typeof e.data?.ecrire !== "string") return;
+    document.open(); document.write(e.data.ecrire); document.close();
+  });
+  parent.postMessage({ pret: true }, "*");
+}
+</script>
+</body>
+</html>

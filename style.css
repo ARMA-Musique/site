@@ -288,3 +288,7 @@ footer .mail:hover{background-size:0 1px;background-position:100% 100%}
 }
 .w{transition:color .35s;color:var(--red)}.w.off{color:#ecd3cd}
 .defile:not(.on-page) :is(header,.top,.season,.concerts,.jam,.asso,.join){background-color:var(--page,var(--rose));transition:background-color 1s ease}
+
+/* Pages créées dans l'administration (admin/) */
+.libre .in>p{margin-top:22px}.libre .in>h2+p{margin-top:clamp(28px,3vw,48px)}.libre .in>.titre{margin-top:clamp(48px,5vw,80px)}.libre .in>.row{margin-top:32px}
+.libre figure{margin:40px 0 0}.libre figure img{display:block;width:auto;max-width:100%;height:auto;max-height:80vh}
